@@ -25,7 +25,10 @@
   try {
     var m = location.search.match(/[?&]syj=(on|off)\b/);
     if (m) { if (m[1] === 'on') localStorage.setItem(k, '1'); else localStorage.removeItem(k); history.replaceState(null, '', location.pathname + location.hash); }
-    if (localStorage.getItem(k) === '1') document.querySelectorAll('.spc').forEach(function (a) { if (a.getAttribute('href')) a.hidden = false; });
+    if (localStorage.getItem(k) === '1') {
+      document.querySelectorAll('.spc').forEach(function (a) { if (a.getAttribute('href')) a.hidden = false; });
+      document.querySelectorAll('.adm').forEach(function (a) { a.hidden = false; });   // 바닥글 「관리자」
+    }
   } catch (e) {}
 })();
 

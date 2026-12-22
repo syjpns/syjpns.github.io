@@ -225,7 +225,7 @@ main>.sec:last-child{padding-bottom:50px}
 .who.g{background:#f6edd6;color:#7a5c22}.who.a{background:#16203a;color:#fff}
 .sarw{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:13px;color:#5b6170;min-width:84px}
 .sarw b{font-size:28px;color:var(--gold);line-height:1}
-.fadm{font-size:13px;opacity:.75}.fadm a{color:inherit}
+.fadm{font-size:13px;opacity:.75}.fadm a{color:inherit}.fadm .adm{display:inline;margin:0;padding:0;font-size:inherit}.fadm .adm[hidden]{display:none}
 @media (max-width:960px){.scrs{grid-template-columns:1fr}.sarw{flex-direction:row;gap:8px}.sarw b{transform:rotate(90deg)}}
 
 /* 첫 화면 「부자의 생각지도」 공장(2026.12.22.) */

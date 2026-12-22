@@ -1,0 +1,96 @@
+{
+  "name": "선유재 : 仙由材",
+  "tagline": "생각하는 사람들의 지식 플랫폼, 선유재",
+  "tagline2": "지혜의 씨앗을 심고, 인생의 열매를 맺다",
+  "base_url": "https://syjpns.com",
+  "intake": "https://script.google.com/macros/s/AKfycbz6oflmYsAyN92uSkz11KYC5MgCVgHRpP9XI6Eh040kZRIYDyOW1wNxXCES0qRm1Mou/exec",
+  "space": "https://claude.ai/artifact/SJYU3abizy5mntHVpvvBMZ",
+  "office":"https://script.google.com/macros/s/AKfycbz6oflmYsAyN92uSkz11KYC5MgCVgHRpP9XI6Eh040kZRIYDyOW1wNxXCES0qRm1Mou/exec?view=office",
+  "youtube_id": "",
+  "youtube_channel": "https://www.youtube.com/@%EC%84%A0%EC%9C%A0%EC%9E%AC%E4%BB%99%E7%94%B1%E6%9D%90-f4f",
+  "hero_video": "/img/today_seed.mp4",
+  "hero_poster": "/img/today_seed.jpg",
+  "hero_video_title": "오늘, 어떤 씨앗을 심으시겠습니까?",
+  "rulings_dashboard": "https://claude.ai/artifact/E986GbyFD59aGbu3fLsNoe",
+  "phone": "02-567-0809",
+  "hours": "09:00 ~ 18:00",
+  "office_address": "서울시 강동구 올림픽로 620 (성내동 78-11) 예투빌딩 302호 (천호역 8번 출구)",
+  "footer_company": ["COMPANY : 도서출판 선유재 OWNER : 임선아", "LICENSE : 193-54-00829", "E-MAIL : blue1969kr@hanmail.net", "ADDRESS : 대한민국 서울특별시 광진구 천호대로132길 32 제102호"],
+  "nav": [
+    {"label": "선유재", "href": "/seonyujae"},
+    {"label": "선유재 지식노트", "sub": [
+      {"label": "전문지식 노트", "href": "/knowledge_notes"},
+      {"label": "배경지식 노트", "href": "/background_notes"}]},
+    {"label": "선유재 Archive", "sub": [
+      {"label": "Archive 자료", "href": "/archive"},
+      {"label": "예규·판례 대시보드", "href": "https://claude.ai/artifact/E986GbyFD59aGbu3fLsNoe"},
+      {"label": "부동산 세금 도우미", "href": "/tax_information_assistant"}]},
+    {"label": "선유재 세금계산기", "href": "/tax_calculator"},
+    {"label": "강의 및 세미나", "href": "/lectures_and_seminars"},
+    {"label": "도서구매", "href": "/buy_a_book"},
+    {"label": "세금 상담 접수", "href": "/receiving_tax_advice", "cta": true}
+  ],
+  "boards": {
+    "전문지식 노트": {"path": "/knowledge_notes", "eng": "Knowledge Insights",
+      "intro": "세금과 관련된 최근의 이슈, 양도세·취득세·상속세·증여세·종부세 등 부동산 관련 세금, 부가가치세·소득세·법인세 등 사업 관련 세금에 대한 정보·지식·생각·경험·실무사례를 제공합니다."},
+    "배경지식 노트": {"path": "/background_notes", "eng": "Background Insights",
+      "intro": "지식부자, 재정적 부자가 되는 데 도움이 될 수 있는 자기계발·사업·인문학·철학·역사·예술과 관련된 책, 글, 동영상 등의 재료를 제공합니다. 지적 풍요로움과 경제적 자유를 성취하기 위해 전문지식과 배경지식을 통합하고 융합할 재료와 insights를 모색합니다."},
+    "강의 및 세미나": {"path": "/lectures_and_seminars", "eng": "Courses & Seminars",
+      "intro": "세법의 내용을 단순한 이론이 아니라 예규 및 판례, 강사의 실무 경험과 사례를 융합하여 학습함으로써 부동산 세금에 대한 절세감각을 익히도록 강의 및 세미나를 설계합니다."}
+  },
+  "consult_cards": [
+    {"title": "양도세", "text": "부동산·주식 양도 전, 절세 전략을 세워보세요. 전문가가 맞춤 계산과 최적 방안을 제시합니다.", "type": ""},
+    {"title": "상속세", "text": "사랑하는 가족의 자산을 안전하게 승계하기 위해, 복잡한 상속 절차와 세금을 명확하게 정리해드립니다.", "type": "inh"},
+    {"title": "증여세", "text": "미리 주는 사랑, 불필요한 세금 없이 계획하세요. 합법적인 절세 방법을 안내해드립니다.", "type": "gift"},
+    {"title": "조세불복", "text": "부당한 세금 부과, 혼자 고민하지 마세요. 경정청구·과세전적부심사·이의신청·심판청구로 권리를 지켜드립니다.", "type": "etc"}
+  ],
+  "fees": [
+    ["세금계산 포함 상담", "30만원"],
+    ["다주택 중과 검토 상담", "40만원"],
+    ["구술상담", "20만원 (30분 기준, 초과 10분마다 1만원)"],
+    ["절세 컨설팅", "별도 계약"]
+  ],
+  "assist": [
+    {"group": "민원서류 발급", "items": [
+      ["부동산등기부등본 발급", "인터넷등기소", "https://www.iros.go.kr/index.jsp"],
+      ["건축물대장·토지대장, 주민등록등본·초본 등 발급", "정부24", "https://plus.gov.kr/"],
+      ["건축물대장(말소대장 포함) 발급", "세움터", "https://www.eais.go.kr/"],
+      ["서울부동산종합정보", "서울부동산정보광장", "https://land.seoul.go.kr/land/"],
+      ["임대차계약 신고이력 확인서 발급, 임대료인상률 계산", "렌트홈", "https://www.renthome.go.kr/webportal/main/portalMainList.open"],
+      ["서울 재개발·재건축", "정비사업 정보몽땅", "https://cleanup.seoul.go.kr/cleanup/mainPage.do"],
+      ["경기도 재개발·재건축", "경기도 온누리", "https://www.gg.go.kr/onnuri/index.do"],
+      ["재개발·재건축 관리처분계획인가 공고", "강동구청", "https://www.gangdong.go.kr/web/newportal/contents/gdp_005_007_002_002_001"],
+      ["재개발·재건축 관리처분계획인가 공고", "송파구청", "https://www.songpa.go.kr/www/contents.do?key=5785&"],
+      ["준공인가증(입주공고 및 공지)", "SH서울주택도시개발공사", "https://www.i-sh.co.kr/main/lay2/program/S1T305C1658/www/brd/m_248/list.do?multi_itm_seq=4"],
+      ["소득금액증명원 발급", "홈택스", "https://hometax.go.kr/websquare/websquare.html?w2xPath=/ui/pp/index_pp.xml&menuCd=index3"]]},
+    {"group": "실거래가·기준시가 조회", "items": [
+      ["유사매매사례가액(실거래가)", "국토교통부 실거래가", "https://rt.molit.go.kr/"],
+      ["공동주택가격·개별단독주택가격·개별공시지가", "부동산공시가격 알리미", "https://www.realtyprice.kr/notice/main/mainBody.htm"],
+      ["아파트·연립주택 기준시가(2005.1.1. 이전)", "홈택스", "https://hometax.go.kr/websquare/websquare.html?w2xPath=/ui/pp/index_pp.xml&tmIdx=47&tm2lIdx=4712090000&tm3lIdx=4712090200"],
+      ["오피스텔 및 상업용건물 기준시가", "홈택스", "https://hometax.go.kr/websquare/websquare.html?w2xPath=/ui/pp/index_pp.xml&tmIdx=47&tm2lIdx=4712090000&tm3lIdx=4712090300"],
+      ["일반건물 기준시가(양도·부가)", "홈택스", "https://hometax.go.kr/websquare/websquare.html?w2xPath=/ui/pp/index_pp.xml&tmIdx=47&tm2lIdx=4712090000&tm3lIdx=4712090500"],
+      ["일반건물 기준시가(상속·증여)", "홈택스", "https://hometax.go.kr/websquare/websquare.html?w2xPath=/ui/pp/index_pp.xml&tmIdx=47&tm2lIdx=4712090000&tm3lIdx=4712090600"],
+      ["주택 외 건물 시가표준액(서울, 지방세)", "서울시 이택스", "https://etax.seoul.go.kr/jsp/BldnStndAmtLstAction.view?gnb_id=0709&lnb_id=0709&gl_gubun=l&"]]},
+    {"group": "정부 사이트", "items": [
+      ["보도자료", "기획재정부", "https://www.moef.go.kr/nw/nes/nesdta.do?bbsId=MOSFBBS_000000000028&menuNo=4010100"],
+      ["보도자료", "국세청", "https://www.nts.go.kr/nts/main.do"],
+      ["보도자료", "국토교통부", "https://www.molit.go.kr/portal.do"],
+      ["보도자료", "행정안전부", "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardList.do?bbsId=BBSMSTR_000000000008"],
+      ["법령 조회", "국가법령정보센터", "https://www.law.go.kr/main.html"],
+      ["입법 진행 현황, 공포법령·부칙 확인", "국민참여입법센터", "https://opinion.lawmaking.go.kr/"],
+      ["입법예고, 개정법률 신구조문대비표", "법제처", "https://www.moleg.go.kr/index.es?sid=a1"],
+      ["판례 검색", "대법원 사법정보공개포털", "https://portal.scourt.go.kr/pgp/index.on"],
+      ["부동산거래 전자계약", "국토교통부", "https://irts.molit.go.kr/"],
+      ["부동산거래신고, 주택임대차계약신고", "부동산거래관리시스템", "https://rtms.molit.go.kr/"]]},
+    {"group": "그 밖의 사이트", "items": [
+      ["지방세 신고·납부", "위택스", "https://www.wetax.go.kr/main.do"],
+      ["경기부동산포털", "경기도", "https://gris.gg.go.kr/main/grisMain.do"],
+      ["토지이용계획 열람", "토지이음", "https://www.eum.go.kr/web/am/amMain.jsp"],
+      ["서울지도", "서울시", "https://smap.seoul.go.kr/"],
+      ["의안 정보", "국회", "https://likms.assembly.go.kr/bill/bi/main/mainPage.do"]]}
+  ],
+  "calculators": [
+    ["취득세 계산기", "서울시 이택스", "https://etax.seoul.go.kr/AcqutaxCalcAction.view?tr_code=m_sweb"],
+    ["종합부동산세 모의계산", "홈택스", "https://hometax.go.kr/websquare/websquare.html?w2xPath=/ui/pp/index_pp.xml&tmIdx=41&tm2lIdx=4113000000&tm3lIdx=4113030000"]
+  ]
+}

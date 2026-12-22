@@ -174,8 +174,20 @@ def page(title, body, cur='', d=0, desc='', path='/'):
 </body></html>'''
 
 
+def cover(p):
+    # 사진 없는 글의 제목 표지(2026.12.22.). 글 머리말 cover(줄바꿈 /, 강조 *말*)·cover_label·cover_sub, 없으면 short나 제목으로 저절로
+    what = p['category'] + ' ' + p['title']
+    kind = 'c' if '계산기' in what else 'v' if '영상' in what else 'h' if p['board'].startswith('배경') else 'n'
+    big = p.get('cover') or p.get('short') or p['title']
+    if p.get('cover'): t = re.sub(r'\*(.+?)\*', r'<em>\1</em>', esc(big)).replace(' / ', '<br>')
+    else: t = esc(big)
+    size = ' s' if len(re.sub(r'[*/]', '', big)) > 22 else ''
+    sub = f'<i>{esc(p["cover_sub"])}</i>' if p.get('cover_sub') else ''
+    return f'<span class="cv {kind}{size}" aria-hidden="true"><small>{esc(p.get("cover_label") or p["category"] or p["board"])}</small><b>{t}</b>{sub}</span>'
+
+
 def card(p, d):
-    th = f'<img loading="lazy" src="{esc(rel(p["thumb"], d))}" alt="">' if p['thumb'] else f'<span class="ph">{esc(p["category"] or p["board"])}</span>'
+    th = f'<img loading="lazy" src="{esc(rel(p["thumb"], d))}" alt="">' if p['thumb'] else cover(p)
     return (f'<a class="card" href="{rel("/article/" + p["slug"], d)}" data-cat="{esc(p["category"])}" data-q="{esc((p["title"] + " " + p["summary"]).lower())}">'
             f'<div class="th">{th}</div><div class="cb"><em>{esc(p["category"] or p["board"])}</em><b>{esc(p["title"])}</b>'
             f'<p>{esc(p["summary"])}</p><time>{esc(p["date"].replace("-", "."))}</time></div></a>')

@@ -80,7 +80,14 @@ nav{margin-left:auto}
 .card:hover{box-shadow:0 10px 28px rgb(0 0 0/.09);transform:translateY(-2px)}
 .card .th{aspect-ratio:16/9;background:#eef1f6;overflow:hidden;display:grid;place-items:center}
 .card .th img{width:100%;height:100%;object-fit:cover}
-.card .ph{font-weight:800;color:#fff;font-size:18px;padding:10px;text-align:center;width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,var(--navy),#3d6aa8)}
+/* 사진 없는 글의 제목 표지: v 영상 · c 계산기 · h 배경지식 · n 그 밖 */
+.card .cv{width:100%;height:100%;padding:20px 28px;display:flex;flex-direction:column;justify-content:center;gap:9px;text-align:left;position:relative;line-height:1.25;background:#101a33;color:#fff;word-break:keep-all;overflow-wrap:anywhere}
+.cv small{font-size:13px;font-weight:700;color:#e2b64f}.cv b{font-size:clamp(24px,2.35vw,31px);font-weight:800;letter-spacing:-.02em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.cv.s b{font-size:clamp(19px,1.75vw,23px);line-height:1.35}
+.card .cv em{display:inline;margin:0;font:inherit;letter-spacing:inherit;color:#e2b64f}.cv i{font-style:normal;font-size:14px;color:#c3cbdb}
+.cv.v{padding-right:78px}.cv.v:after{content:"";position:absolute;right:22px;bottom:20px;width:46px;height:32px;border-radius:9px;background:#e02a20}
+.cv.v:before{content:"";position:absolute;right:37px;bottom:28px;border:8px solid transparent;border-left:14px solid #fff;border-right:0;z-index:1}
+.card .cv.c{background:#c9a24a;color:#141d38}.cv.c small,.cv.c i{color:#141d38}.card .cv.c em{color:#fff}
+.card .cv.h{background:#f2e9d3;color:#141d38}.cv.h small,.card .cv.h em{color:#8a6015}.cv.h i{color:#5b5b5b}
 .cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .cb em{font-style:normal;font-size:12px;font-weight:700;color:var(--gold2)}
 .cb b{font-size:16px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

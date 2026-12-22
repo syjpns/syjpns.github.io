@@ -167,7 +167,7 @@ def page(title, body, cur='', d=0, desc='', path='/'):
  <div class="fbrand"><b>{esc(S['name'])}</b><span>{esc(S['tagline'])}<br>{esc(S['tagline2'])}</span></div>
  <div class="fhelp"><b>SERVICE &amp; HELP</b><a href="tel:{esc(S['phone'])}">{esc(S['phone'])}</a><span>({esc(S['hours'])})</span>
   <a class="fcta" href="{rel('/receiving_tax_advice', d)}">세금 상담 접수 →</a>
-  <span class="fadm"><a href="{rel('/screens', d)}">화면 한눈에</a> · <a href="{esc(S['office'])}" target="_blank" rel="noopener">관리자</a></span></div>
+  <span class="fadm"><a href="{rel('/screens', d)}">화면 한눈에</a><span class="adm" hidden><a href="{esc(S['office'])}" target="_blank" rel="noopener">관리자</a></span></span></div>
  <div class="fco">{foot}</div>
 </div></footer>
 <script src="{rel('/site.js', d)}?v={VER}"></script>

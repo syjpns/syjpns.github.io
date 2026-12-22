@@ -128,9 +128,9 @@ def cta_html(cur, d):
 
 
 def office_html(cur):
-    # 「사무소 업무판」 단추(2026.12.22.): 첫 화면에만. SPACE 단추처럼 숨겨 두고 세무사님 브라우저에서만 보인다(site.js)
+    # 「상담·신고 관리」 단추(2026.12.22., 예전 이름 「사무소 업무판」): 첫 화면에만. SPACE 단추처럼 숨겨 두고 세무사님 브라우저에서만 보인다(site.js)
     if cur != '/' or not S.get('office'): return ''
-    return f'\n <a class="spc" hidden href="{esc(S["office"])}" target="_blank" rel="noopener" aria-label="사무소 업무판"><span class="spl">사무소 </span>업무판 ↗</a>'
+    return f'\n <a class="spc" hidden href="{esc(S["office"])}" target="_blank" rel="noopener" aria-label="상담·신고 관리"><span class="spl">상담·신고 </span>관리 ↗</a>'
 
 
 def ext(h): return ' target="_blank" rel="noopener"' if h.startswith('http') else ''
@@ -436,7 +436,7 @@ body = pagehead('홈페이지 · 접수 화면 한눈에', 'Screens at a Glance'
 <div class="sarw"><b>→</b>상담 예약 · 신고 의뢰 단추</div>
 {scr('screens_cust.jpg', '고객', '', '② 고객 접수 화면', '세무상담예약·세무신고의뢰·강의&amp;세미나·도서주문. 종류 → 희망일 → 정보 입력 → 접수 완료, 「접수 조회」로 확인합니다.', W, '접수 화면 열기 ↗', '세금 상담 신고의뢰 접수')}
 <div class="sarw adm" hidden><b>→</b>구글 시트 저장 · 사무실 알림</div>
-{scr('screens_admin.jpg', '세무사님 전용', 'a', '③ 관리자 화면', '확정 대기·다가오는 상담, 접수 목록 상태 바꾸기, 판매 현황. 사무소 구글 계정으로만 열리며, 그림은 예시 자료입니다.', S['office'], '관리자 화면 열기 ↗', '사무소 업무판', True)}
+{scr('screens_admin.jpg', '세무사님 전용', 'a', '③ 관리자 화면', '확정 대기·다가오는 상담, 접수 목록 상태 바꾸기, 판매 현황. 사무소 구글 계정으로만 열리며, 그림은 예시 자료입니다.', S['office'], '관리자 화면 열기 ↗', '상담·신고 관리', True)}
 </div>
 <p class="small adm" hidden>관리자 화면은 사무소 구글 계정으로 로그인한 경우에만 열립니다. 다른 분이 누르면 열리지 않습니다.</p></section>'''
 write('/screens', page('화면 한눈에', body, '/screens', 1, path='/screens'))

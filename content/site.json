@@ -8,6 +8,10 @@
   "office":"https://script.google.com/macros/s/AKfycbz6oflmYsAyN92uSkz11KYC5MgCVgHRpP9XI6Eh040kZRIYDyOW1wNxXCES0qRm1Mou/exec?view=office",
   "youtube_id": "",
   "youtube_channel": "https://www.youtube.com/@%EC%84%A0%EC%9C%A0%EC%9E%AC%E4%BB%99%E7%94%B1%E6%9D%90-f4f",
+  "tv_videos": [
+    {"id": "QfCIqRXJNpk", "ep": "EP04", "title": "주택취득 자금조달계획서 작성법과 증빙서류", "thumb": "/img/tv_QfCIqRXJNpk.jpg"},
+    {"id": "jX23HkkdTGs", "ep": "EP03", "title": "상가 매매대금에 부가가치세가 포함됐을까요?", "thumb": "/img/tv_jX23HkkdTGs.jpg"}
+  ],
   "hero_video": "/img/today_seed.mp4",
   "hero_poster": "/img/today_seed.jpg",
   "hero_video_title": "오늘, 어떤 씨앗을 심으시겠습니까?",

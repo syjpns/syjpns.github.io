@@ -401,6 +401,23 @@ body = pagehead('세금 상담 접수', 'Book a Tax Consultation', '지식·지�
 </section>'''
 write('/receiving_tax_advice', page('세금 상담 접수', body, '/receiving_tax_advice', 1, path='/receiving_tax_advice'))
 
+# 옛 글 안내(2026.12.22.). 글 머리말 notice: law(법률)·decree(시행령)·video(영상)·both(둘 다). 문구는 여기서만 고친다
+LAW_MORE = '2026.12.2. 국회를 통과하면서 달라진 내용이 있을 수 있으니 함께 확인해 주세요.'
+LAW_LINK, DEC_LINK = ('/article/F3XJTUS1', '국회 통과 내용 보기 →'), ('/article/556CS3F3', '확정된 시행령 보기 →')
+NOTICE = {
+    'law': ('국회 통과 전 개편안을 설명한 글입니다.', LAW_MORE, [LAW_LINK]),
+    'decree': ('확정되기 전 개정안을 설명한 글입니다.', '이 내용은 시행령으로 확정되어 2026.10.1.부터 시행되고 있습니다.', [DEC_LINK]),
+    'video': ('법률 개정 부분은 국회 통과 전 개편안 기준입니다.', LAW_MORE, [LAW_LINK]),
+    'both': ('확정되기 전 개편안을 설명한 글입니다.', '시행령은 2026.10.1.부터 시행되고 있고, 법률은 2026.12.2. 국회를 통과했습니다. 달라진 내용이 있을 수 있으니 함께 확인해 주세요.', [LAW_LINK, DEC_LINK]),
+}
+
+
+def notice(p, d):
+    if not p.get('notice'): return ''
+    t, m, links = NOTICE[p['notice']]
+    return f'<div class="oldnote"><b>{t}</b>{m} ' + ' '.join(f'<a href="{rel(u, d)}">{x}</a>' for u, x in links) + '</div>'
+
+
 # 글 한 편
 for i, p in enumerate(posts):
     d = 2
@@ -414,7 +431,7 @@ for i, p in enumerate(posts):
     body = f'''<article class="post in">
 <p class="crumb"><a href="{rel(bp, d)}">{esc(p['board'])}</a>{(' · ' + esc(p['category'])) if p['category'] else ''}</p>
 <h1>{esc(p['title'])}</h1><p class="meta"><time>{esc(p['date'].replace('-', '.'))}</time></p>
-<div class="body">{fix_body(p['body'], d)}</div>{nav}
+{notice(p, d)}<div class="body">{fix_body(p['body'], d)}</div>{nav}
 <p class="back"><a href="{rel(bp, d)}">← {esc(p['board'])} 목록</a></p></article>{cta_band(d)}'''
     write('/article/' + p['slug'], page(p['title'], body, bp, d, p['summary'], '/article/' + p['slug']))
 

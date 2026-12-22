@@ -19,6 +19,9 @@ content:
         label: 제목
         type: string
         required: true
+      - name: short
+        label: 첫 화면에 보일 짧은 제목(영상 글만, 비우면 제목)
+        type: string
       - name: date
         label: 작성일
         type: date

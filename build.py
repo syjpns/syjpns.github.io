@@ -96,6 +96,8 @@ def board_path(board): return S['boards'].get(board, {}).get('path', '/knowledge
 
 
 # ---------- 틀 ----------
+HOME_NAV = ('/seonyujae', '/knowledge_notes', '/background_notes')  # 첫 화면 메뉴는 이 셋만(나머지는 첫 화면 세 칸에 있다, 2026.12.22.)
+
 def nav_html(cur, d):
     # 2026.12.21. 세무사님 지시: 하위 메뉴를 단추(▾)로 숨기지 않고 모두 펼쳐 보인다. 묶음 사이는 세로줄(li.g)로 나눈다.
     # 「세금 상담 접수」(cta)는 위쪽 줄 오른쪽에 따로 둔다(cta_html).
@@ -103,6 +105,9 @@ def nav_html(cur, d):
     for n in S['nav']:
         if n.get('cta'):
             continue
+        if cur == '/':
+            if 'sub' in n: n = dict(n, sub=[s for s in n['sub'] if s['href'] in HOME_NAV])
+            if not (n.get('sub') or n.get('href') in HOME_NAV): continue
         if 'sub' in n:
             for i, s in enumerate(n['sub']):
                 cls = 'm' + (' on' if s['href'] == cur else '')
@@ -118,6 +123,7 @@ def nav_html(cur, d):
 
 
 def cta_html(cur, d):
+    if cur == '/': return ''  # 첫 화면은 박남석세무사 칸에 있다
     return ''.join(f'<a class="m cta{" on" if n["href"] == cur else ""}" href="{esc(rel(n["href"], d))}">{esc(n["label"])}</a>' for n in S['nav'] if n.get('cta'))
 
 
@@ -142,9 +148,9 @@ def page(title, body, cur='', d=0, desc='', path='/'):
 <link rel="icon" type="image/png" href="{rel('/favicon.png', d)}"><link rel="apple-touch-icon" href="{rel('/apple-touch-icon.png', d)}">
 <link rel="canonical" href="{esc(S['base_url'] + path)}">
 <link rel="stylesheet" href="{rel('/site.css', d)}?v={VER}">
-</head><body>
+</head><body{' class="home"' if cur == '/' else ''}>
 <header class="hd" id="hd"><div class="in r1">
- <a class="logo" href="{rel('/', d)}"><img class="mark" src="{rel('/img/logo_syj.png', d)}" alt="선유재 仙由材 로고" width="34" height="46"><span>선유재 Archive</span></a>
+ <a class="logo" href="{rel('/', d)}"><img class="mark" src="{rel('/img/logo_syj.png', d)}" alt="선유재 仙由材 로고" width="34" height="46"><span class="ti">선유재 <b>부자의 생각지도</b></span></a>
  {cta_html(cur, d)}
  <a class="spc" id="spc" hidden href="{esc(S.get('space', ''))}" target="_blank" rel="noopener" aria-label="선유재 SPACE"><span class="spl">선유재 </span>SPACE ↗</a>
 </div>
@@ -233,19 +239,29 @@ else:
 # 첫 화면
 latest = by_board.get('전문지식 노트', [])[:6]
 bg = by_board.get('배경지식 노트', [])[:6]
+# 유튜브 TV 칸: 영상 글(분류 「메신저 영상」 또는 제목에 「유튜브 영상」) 가운데 새 글 두 편. 글 설정 short가 있으면 그 짧은 제목을 쓴다
+tv = ''.join(f'<a href="{rel("/article/" + p["slug"], 0)}">{esc(p.get("short") or p["title"])}</a>'
+             for p in [p for p in posts if '메신저 영상' in p['category'] or '유튜브 영상' in p['title']][:2])
 home = f'''
 <section class="hero"><div class="stars"></div><div class="in">
  <div class="txt"><h1>{esc(S['name'])}</h1><p>{esc(S['tagline'])}<br>{esc(S['tagline2'])}</p>
-  <a class="arw" href="{rel('/knowledge_notes', 0)}" aria-label="지식노트 보기">→</a></div>
+  <a class="arw2" href="{rel('/seonyujae', 0)}"><span class="arw" aria-hidden="true">→</span>선유재 소개</a></div>
 {hero_media}
 </div></section>
-<div class="trio in">
- <a class="box" href="{rel('/knowledge_notes', 0)}"><b>지식노트</b><span>부동산 세금 이슈와 실무사례, 자기계발·인문학</span><em>노트 보기 →</em></a>
- <a class="box" href="{rel('/lectures_and_seminars', 0)}"><b>강의·도서</b><span>강의 및 세미나 신청, 「2026 부동산 세금의 생각지도」</span><em>강의·도서 보기 →</em></a>
- <div class="box gold"><b>세금 상담 접수</b><span>방문 상담 예약과 세금 신고 의뢰를 온라인으로 접수합니다.</span>
-  <div class="btns"><a class="btn dark" href="{esc(W)}">상담 예약</a><a class="btn dark2" href="{esc(W)}?type=filing">신고 의뢰</a></div>
-  <a class="lk" href="{rel('/receiving_tax_advice', 0)}">접수 흐름 · 접수 조회 →</a></div>
+<section class="fx" id="fx" aria-label="부자의 생각지도">
+<div class="fx-w">
+ <h2>부자의 생각지도</h2><p class="fx-sub">배우고, 생각하고, 실행하여 풍요로운 삶으로</p>
+ <div class="fx-big"></div><div class="fx-st"></div>
+ <div class="fx-fam">
+  <div class="fx-c"><a class="h" href="{rel('/receiving_tax_advice', 0)}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="7" fill="currentColor"/><path d="M3 30c0-15 26-15 26 0z" fill="currentColor"/></svg><span><small>선유재 메신저</small>박남석세무사</span></a>
+   <div class="fx-go"><b>세금 상담 접수</b><a class="btn gold" href="{esc(W)}">상담 예약</a><a class="btn line2" href="{esc(W)}?type=filing">신고 의뢰</a><a class="lk" href="{rel('/receiving_tax_advice', 0)}">접수 흐름 · 접수 조회 →</a></div><div class="fx-mn"><a href="{rel('/archive', 0)}">Archive 자료</a><a href="{esc(S['rulings_dashboard'])}" target="_blank" rel="noopener">예규·판례 대시보드</a><a href="{rel('/tax_information_assistant', 0)}">부동산 세금 도우미</a><a href="{rel('/tax_calculator', 0)}">선유재 세금계산기</a></div></div>
+  <div class="fx-c"><a class="h" href="{esc(YT_CH)}" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect y="5" width="32" height="22" rx="7" fill="#e62117"/><path d="M13 10l9 6-9 6z" fill="#fff"/></svg><span><small>선유재</small>유튜브 TV</span></a>
+   <div class="fx-mn">{tv}<a href="{esc(YT_CH)}" target="_blank" rel="noopener">유튜브 채널 보기</a></div></div>
+  <div class="fx-c"><a class="h" href="{rel('/buy_a_book', 0)}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5c6-2 10-1 13 2v21c-3-3-7-4-13-2zM30 5c-6-2-10-1-13 2v21c3-3 7-4 13-2z" fill="currentColor"/></svg><span><small>도서출판</small>선유재</span></a>
+   <div class="fx-mn"><a href="{rel('/lectures_and_seminars', 0)}">강의 및 세미나</a><a href="{rel('/buy_a_book', 0)}">도서구매</a></div></div>
+ </div>
 </div>
+</section>
 <section class="sec in"><div class="sh"><h2>전문지식 노트</h2><a href="{rel('/knowledge_notes', 0)}">전체 보기 →</a></div>
  <div class="cards">{''.join(card(p, 0) for p in latest)}</div></section>
 <section class="sec in hflow"><div class="sh"><h2>접수부터 상담 · 신고까지</h2><a href="{rel('/screens', 0)}">홈페이지 · 고객 · 관리자 화면 한눈에 →</a></div>
@@ -404,7 +420,7 @@ def scr(img, who, wcls, title, text, href, label, url):
             f'<a href="{esc(href)}"{ext(href)}>{esc(label)}</a></div></div>')
 body = pagehead('홈페이지 · 고객 · 관리자 화면 한눈에', 'Screens at a Glance', '고객은 홈페이지 첫 화면의 접수 단추로 접수 화면에 들어와 접수하고, 접수 내용은 구글 시트에 저장되어 사무실 관리자 화면에 나타납니다.') + f'''
 <section class="sec in"><div class="scrs">
-{scr('screens_home.jpg', '누구나', 'g', '① 홈페이지 첫 화면', '지식노트·강의도서·세금 상담 접수, 그 아래 「접수부터 상담 · 신고까지」(상담·신고·강의·도서 단추와 5단계 흐름).', rel('/', 1), '첫 화면 보기 →', 'syjpns.com')}
+{scr('screens_home.jpg', '누구나', 'g', '① 홈페이지 첫 화면', '「부자의 생각지도」와 박남석세무사·유튜브 TV·도서출판 선유재 세 칸, 그 아래 「접수부터 상담 · 신고까지」(상담·신고·강의·도서 단추와 5단계 흐름).', rel('/', 1), '첫 화면 보기 →', 'syjpns.com')}
 <div class="sarw"><b>→</b>상담 예약 · 신고 의뢰 단추</div>
 {scr('screens_cust.jpg', '고객', '', '② 고객 접수 화면', '세무상담예약·세무신고의뢰·강의&amp;세미나·도서주문. 종류 → 희망일 → 정보 입력 → 접수 완료, 「접수 조회」로 확인합니다.', W, '접수 화면 열기 ↗', '세금 상담 신고의뢰 접수')}
 <div class="sarw"><b>→</b>구글 시트 저장 · 사무실 알림</div>

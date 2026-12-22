@@ -229,8 +229,7 @@ YT_CH = S.get('youtube_channel', 'https://www.youtube.com/results?search_query=%
 # 첫 화면 오른쪽 칸: site.json의 hero_video(홈페이지에 직접 올린 영상)가 있으면 그것을, 없으면 유튜브(youtube_id)를 띄운다
 if S.get('hero_video'):
     poster = f' poster="{rel(S["hero_poster"], 0)}"' if S.get('hero_poster') else ''
-    hero_media = f''' <div class="yt wide"><div class="ytf wide"><video src="{rel(S['hero_video'], 0)}"{poster} autoplay muted loop playsinline controls preload="metadata" aria-label="{esc(S.get('hero_video_title', '선유재 영상'))}"></video></div>
-  <a class="ytl" href="{esc(YT_CH)}" target="_blank" rel="noopener">선유재 유튜브 ↗</a></div>'''
+    hero_media = f''' <div class="yt wide"><div class="ytf wide"><video src="{rel(S['hero_video'], 0)}"{poster} autoplay muted loop playsinline controls preload="metadata" aria-label="{esc(S.get('hero_video_title', '선유재 영상'))}"></video></div></div>'''
 else:
     hero_media = f''' <div class="yt"><div class="ytf" id="ytf" data-id="{esc(yt)}" data-channel="{esc(YT_CH)}"><div id="ytp"></div>
   <a class="ytfb" href="{esc(YT_CH)}" target="_blank" rel="noopener"><span>▶</span><b>선유재 유튜브</b><small>영상 보러 가기</small></a></div>
@@ -242,6 +241,10 @@ bg = by_board.get('배경지식 노트', [])[:6]
 # 유튜브 TV 칸: 영상 글(분류 「메신저 영상」 또는 제목에 「유튜브 영상」) 가운데 새 글 두 편. 글 설정 short가 있으면 그 짧은 제목을 쓴다
 tv = ''.join(f'<a href="{rel("/article/" + p["slug"], 0)}">{esc(p.get("short") or p["title"])}</a>'
              for p in [p for p in posts if '메신저 영상' in p['category'] or '유튜브 영상' in p['title']][:2])
+# 공장 네 단계 = 안내판: 그림이나 글자를 누르면 그 화면으로 간다(단계, 낱말, 갈 곳 이름, 주소)
+FX = [('배운다', '지식', '전문지식 노트', rel('/knowledge_notes', 0)), ('생각한다', '지도', '배경지식 노트', rel('/background_notes', 0)),
+      ('실행한다', '변화', '세금 상담 접수', rel('/receiving_tax_advice', 0)), ('나눈다', '풍요', '유튜브 TV', YT_CH)]
+fx_st = ''.join(f'<a href="{esc(h)}"{ext(h)}><b>{a}</b><small>{b}</small><em>{c}</em></a>' for a, b, c, h in FX)
 home = f'''
 <section class="hero"><div class="stars"></div><div class="in">
  <div class="txt"><h1>{esc(S['name'])}</h1><p>{esc(S['tagline'])}<br>{esc(S['tagline2'])}</p>
@@ -250,8 +253,8 @@ home = f'''
 </div></section>
 <section class="fx" id="fx" aria-label="부자의 생각지도">
 <div class="fx-w">
- <h2>부자의 생각지도</h2><p class="fx-sub">배우고, 생각하고, 실행하여 풍요로운 삶으로</p>
- <div class="fx-big"></div><div class="fx-st"></div>
+ <div class="fx-top"><div class="fx-t"><h2>부자의 생각지도</h2><p class="fx-sub">배우고, 생각하고, 실행하여 풍요로운 삶으로</p></div>
+  <div class="fx-m"><div class="fx-big"></div><nav class="fx-st" aria-label="단계별 바로가기">{fx_st}</nav></div></div>
  <div class="fx-fam">
   <div class="fx-c"><a class="h" href="{rel('/receiving_tax_advice', 0)}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="7" fill="currentColor"/><path d="M3 30c0-15 26-15 26 0z" fill="currentColor"/></svg><span><small>선유재 메신저</small>박남석세무사</span></a>
    <div class="fx-go"><b>세금 상담 접수</b><a class="btn gold" href="{esc(W)}">상담 예약</a><a class="btn line2" href="{esc(W)}?type=filing">신고 의뢰</a><a class="lk" href="{rel('/receiving_tax_advice', 0)}">접수 흐름 · 접수 조회 →</a></div><div class="fx-mn"><a href="{rel('/archive', 0)}">Archive 자료</a><a href="{esc(S['rulings_dashboard'])}" target="_blank" rel="noopener">예규·판례 대시보드</a><a href="{rel('/tax_information_assistant', 0)}">부동산 세금 도우미</a><a href="{rel('/tax_calculator', 0)}">선유재 세금계산기</a></div></div>

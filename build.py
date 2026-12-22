@@ -238,13 +238,16 @@ else:
 # 첫 화면
 latest = by_board.get('전문지식 노트', [])[:6]
 bg = by_board.get('배경지식 노트', [])[:6]
-# 유튜브 TV 칸: 영상 글(분류 「메신저 영상」 또는 제목에 「유튜브 영상」) 가운데 새 글 두 편. 글 설정 short가 있으면 그 짧은 제목을 쓴다
-tv = ''.join(f'<a href="{rel("/article/" + p["slug"], 0)}">{esc(p.get("short") or p["title"])}</a>'
-             for p in [p for p in posts if '메신저 영상' in p['category'] or '유튜브 영상' in p['title']][:2])
+# 유튜브 TV 칸: site.json의 tv_videos — 첫 영상은 크게(누르면 그 자리에서 재생), 나머지는 작은 그림 줄
+def tv_item(v, big):
+    return (f'<a class="{"tv-b" if big else "tv-s"}" data-yt="{esc(v["id"])}" href="https://www.youtube.com/watch?v={esc(v["id"])}" target="_blank" rel="noopener" aria-label="영상 재생: {esc(v["title"])}">'
+            f'<span class="tv-i"><img src="{rel(v["thumb"], 0)}" alt="" width="800" height="450" loading="lazy"><i aria-hidden="true"></i></span>'
+            f'<span class="tv-t"><small>{esc(v["ep"])}</small>{esc(v["title"])}</span></a>')
+tv = ''.join(tv_item(v, i == 0) for i, v in enumerate(S.get('tv_videos', [])))
 # 공장 네 단계 = 안내판: 그림이나 글자를 누르면 그 화면으로 간다(단계, 낱말, 갈 곳 이름, 주소)
 FX = [('배운다', '지식', '전문지식 노트', rel('/knowledge_notes', 0)), ('생각한다', '지도', '배경지식 노트', rel('/background_notes', 0)),
       ('실행한다', '변화', '세금 상담 접수', rel('/receiving_tax_advice', 0)), ('나눈다', '풍요', '유튜브 TV', YT_CH)]
-fx_st = ''.join(f'<a href="{esc(h)}"{ext(h)}><b>{a}</b><small>{b}</small><em>{c}</em></a>' for a, b, c, h in FX)
+fx_st = ''.join(f'<a href="{esc(h)}"{ext(h)} title="{c}" aria-label="{a} · {b} — {c}"><b>{a}</b><small>{b}</small></a>' for a, b, c, h in FX)
 home = f'''
 <section class="hero"><div class="stars"></div><div class="in">
  <div class="txt"><h1>{esc(S['name'])}</h1><p>{esc(S['tagline'])}<br>{esc(S['tagline2'])}</p>
@@ -256,12 +259,12 @@ home = f'''
  <div class="fx-top"><div class="fx-t"><h2>부자의 생각지도</h2><p class="fx-sub">배우고, 생각하고, 실행하여 풍요로운 삶으로</p></div>
   <div class="fx-m"><div class="fx-big"></div><nav class="fx-st" aria-label="단계별 바로가기">{fx_st}</nav></div></div>
  <div class="fx-fam">
+  <div class="fx-c"><a class="h" href="{rel('/buy_a_book', 0)}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5c6-2 10-1 13 2v21c-3-3-7-4-13-2zM30 5c-6-2-10-1-13 2v21c3-3 7-4 13-2z" fill="currentColor"/></svg><span><small>도서출판</small>선유재</span></a>
+   <a class="fx-bk" href="{rel('/buy_a_book', 0)}"><img src="{rel('/img/book_2026.jpg', 0)}" alt="『2026 부동산 세금의 생각지도』 표지" width="458" height="675"><span><b>2026 부동산 세금의 생각지도</b><small>박남석 지음</small><em>도서구매 →</em></span></a><div class="fx-mn x1"><a href="{rel('/lectures_and_seminars', 0)}">강의 및 세미나</a></div></div>
   <div class="fx-c"><a class="h" href="{rel('/receiving_tax_advice', 0)}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="7" fill="currentColor"/><path d="M3 30c0-15 26-15 26 0z" fill="currentColor"/></svg><span><small>선유재 메신저</small>박남석세무사</span></a>
    <div class="fx-go"><b>세금 상담 접수</b><a class="btn gold" href="{esc(W)}">상담 예약</a><a class="btn line2" href="{esc(W)}?type=filing">신고 의뢰</a><a class="lk" href="{rel('/receiving_tax_advice', 0)}">접수 흐름 · 접수 조회 →</a></div><div class="fx-mn"><a href="{rel('/archive', 0)}">Archive 자료</a><a href="{esc(S['rulings_dashboard'])}" target="_blank" rel="noopener">예규·판례 대시보드</a><a href="{rel('/tax_information_assistant', 0)}">부동산 세금 도우미</a><a href="{rel('/tax_calculator', 0)}">선유재 세금계산기</a></div></div>
   <div class="fx-c"><a class="h" href="{esc(YT_CH)}" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect y="5" width="32" height="22" rx="7" fill="#e62117"/><path d="M13 10l9 6-9 6z" fill="#fff"/></svg><span><small>선유재</small>유튜브 TV</span></a>
-   <div class="fx-mn">{tv}<a href="{esc(YT_CH)}" target="_blank" rel="noopener">유튜브 채널 보기</a></div></div>
-  <div class="fx-c"><a class="h" href="{rel('/buy_a_book', 0)}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5c6-2 10-1 13 2v21c-3-3-7-4-13-2zM30 5c-6-2-10-1-13 2v21c3-3 7-4 13-2z" fill="currentColor"/></svg><span><small>도서출판</small>선유재</span></a>
-   <div class="fx-mn"><a href="{rel('/lectures_and_seminars', 0)}">강의 및 세미나</a><a href="{rel('/buy_a_book', 0)}">도서구매</a></div></div>
+   <div class="tv">{tv}</div><div class="fx-mn x1"><a href="{esc(YT_CH)}" target="_blank" rel="noopener">유튜브 채널 보기</a></div></div>
  </div>
 </div>
 </section>
@@ -286,7 +289,7 @@ home = f'''
 <section class="sec in"><div class="sh"><h2>배경지식 노트</h2><a href="{rel('/background_notes', 0)}">전체 보기 →</a></div>
  <div class="cards">{''.join(card(p, 0) for p in bg)}</div></section>
 {cta_band(0)}
-<section class="sec in book"><div class="bk"><span>2026</span><b>부동산 세금의<br>생각지도</b><i>박남석 지음 · 도서출판 선유재</i></div>
+<section class="sec in book"><img class="bkc" src="{rel('/img/book_2026.jpg', 0)}" alt="『2026 부동산 세금의 생각지도』 표지" width="458" height="675">
  <div><h2>도서출판 선유재</h2><p>문제에 대한 답이나 방법에 대한 해결책은 대부분 책에 있다고 생각합니다. 선유재는 책으로 부동산 세금, 사업의 성공, 인생의 성장에 대한 생각지도 못한 생각지도를 드립니다.</p>
  <div class="btns"><a class="btn" href="{rel('/buy_a_book', 0)}">책 소개 보기</a><a class="btn line2" href="{esc(W)}?type=order">도서 주문</a></div></div></section>
 '''
@@ -339,7 +342,7 @@ write('/seonyujae', page('선유재 소개', body, '/seonyujae', 1, path='/seony
 
 # 도서구매
 body = pagehead('도서구매', 'Books & Purchase', '「2026 부동산 세금의 생각지도」') + f'''
-<section class="sec in book big"><div class="bk"><span>2026</span><b>부동산 세금의<br>생각지도</b><i>박남석 지음 · 도서출판 선유재</i></div>
+<section class="sec in book big"><img class="bkc" src="{rel('/img/book_2026.jpg', 1)}" alt="『2026 부동산 세금의 생각지도』 표지" width="458" height="675">
 <div class="prose">
 <p>이 책에는 부동산 세금에 대한 생각지도 못한 생각지도가 있습니다. 그 생각지도에는 부동산 세금에 대한 실수와 위험을 줄이고 절세라는 목적지에 올바르고 안전하게 도착할 수 있는 이정표가 제시되어 있습니다. 부동산 세금에 대한 생각지도는 부동산에 대한 양도세, 취득세, 상속세, 증여세, 재산세, 종부세에 대한 내용을 담고 있습니다. 그리고 주택, 조합원입주권, 분양권, 업무용 부동산, 토지 등 부동산의 종류별로 구분하여 관련된 세금을 살펴보고 있습니다.</p>
 <table class="info"><tr><th>발행일</th><td>2026.02.27.</td></tr><tr><th>쪽수</th><td>616쪽</td></tr><tr><th>크기</th><td>189 × 258 × 41 mm / 1,548 g</td></tr></table>

@@ -92,3 +92,22 @@ st.forEach((a,i)=>{["mouseenter","focus"].forEach(v=>a.addEventListener(v,()=>{r
 /* 화면에 보일 때만 움직인다 */
 new IntersectionObserver(e=>run(!calm&&e[e.length-1].isIntersecting)).observe(q('.fx-big'));
 })();
+
+// 유튜브 TV 칸: 누르면 새 창 대신 그 자리에서 재생한다(누르기 전에는 유튜브를 부르지 않는다, 2026.12.22.)
+(function () {
+  var box = document.querySelector('.tv');
+  if (!box) return;
+  box.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-yt]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var p = box.querySelector('.tv-p');
+    if (!p) { p = document.createElement('div'); p.className = 'tv-p'; box.insertBefore(p, box.firstChild); }
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&playsinline=1&rel=0';
+    f.title = a.querySelector('.tv-t').textContent; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    p.replaceChildren(f);
+    box.querySelectorAll('a[data-yt]').forEach(function (x) { x.className = 'tv-s'; x.hidden = x === a; });
+  });
+})();

@@ -127,6 +127,12 @@ def cta_html(cur, d):
     return ''.join(f'<a class="m cta{" on" if n["href"] == cur else ""}" href="{esc(rel(n["href"], d))}">{esc(n["label"])}</a>' for n in S['nav'] if n.get('cta'))
 
 
+def office_html(cur):
+    # 「사무소 업무판」 단추(2026.12.22.): 첫 화면에만. SPACE 단추처럼 숨겨 두고 세무사님 브라우저에서만 보인다(site.js)
+    if cur != '/' or not S.get('office'): return ''
+    return f'\n <a class="spc" hidden href="{esc(S["office"])}" target="_blank" rel="noopener" aria-label="사무소 업무판"><span class="spl">사무소 </span>업무판 ↗</a>'
+
+
 def ext(h): return ' target="_blank" rel="noopener"' if h.startswith('http') else ''
 
 
@@ -152,7 +158,7 @@ def page(title, body, cur='', d=0, desc='', path='/'):
 <header class="hd" id="hd"><div class="in r1">
  <a class="logo" href="{rel('/', d)}"><img class="mark" src="{rel('/img/logo_syj.png', d)}" alt="선유재 仙由材 로고" width="34" height="46"><span class="ti">선유재 <b>부자의 생각지도</b></span></a>
  {cta_html(cur, d)}
- <a class="spc" id="spc" hidden href="{esc(S.get('space', ''))}" target="_blank" rel="noopener" aria-label="선유재 SPACE"><span class="spl">선유재 </span>SPACE ↗</a>
+ <a class="spc" id="spc" hidden href="{esc(S.get('space', ''))}" target="_blank" rel="noopener" aria-label="선유재 SPACE"><span class="spl">선유재 </span>SPACE ↗</a>{office_html(cur)}
 </div>
 <nav class="bar" aria-label="주 메뉴"><div class="in">{nav_html(cur, d)}</div></nav>
 </header>

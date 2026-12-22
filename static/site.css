@@ -228,3 +228,34 @@ main>.sec:last-child{padding-bottom:50px}
 .sarw b{font-size:28px;color:var(--gold);line-height:1}
 .fadm{font-size:13px;opacity:.75}.fadm a{color:inherit}
 @media (max-width:960px){.scrs{grid-template-columns:1fr}.sarw{flex-direction:row;gap:8px}.sarw b{transform:rotate(90deg)}}
+
+/* 첫 화면 「부자의 생각지도」 공장(2026.12.22.) */
+.fx{--b:#0b1220;--f:#fff;--m:#c3cde0;--far:#1c2d50;--gr:#2a4070;--ob:#f3ead3;--ob2:#7fa6dd;--ac:#e2b84f;--dk:#0f1a30;background:var(--b);color:var(--f);padding:14px 0 44px}
+.fx *{box-sizing:border-box;min-width:0}
+.home .in,.fx-w{max-width:1360px}.home .hd .r1 .spc{position:static;transform:none;margin-left:auto}.fx-w{margin:auto;padding:0 clamp(18px,4vw,40px)}
+@media(min-width:961px){.home .hero .in{grid-template-columns:auto minmax(0,1fr);gap:56px;padding-top:36px;padding-bottom:30px}.home .yt.wide{width:100%}}
+.fx h2{text-align:center;font-size:clamp(30px,4vw,46px);line-height:1.15;margin:0}
+.fx-sub{text-align:center;color:var(--m);font-size:clamp(15px,1.5vw,18px);margin:8px 0 0}
+.fx-big{margin:6px 0 0}.fx-big svg{display:block;width:100%}
+.fx-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0 24px}
+.fx-st div{border-top:5px solid var(--far);padding:12px 4px 0;text-align:center;line-height:1.3;transition:border-color .4s,opacity .4s;opacity:.72}
+.fx-st div.on{border-color:var(--ac)}.fx-st div.now{opacity:1}
+.fx-st b{display:block;font-size:clamp(17px,2.2vw,25px);font-weight:800}
+.fx-fam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fx-c{display:flex;flex-direction:column;border-radius:14px;background:var(--ob);color:var(--dk);overflow:hidden}
+.fx-c .h{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:8px 12px;font-weight:800;line-height:1.25}
+.fx-c .h svg{width:30px;flex:none}.fx-c .h small{display:block;font-weight:400;font-size:13px}
+.fx-mn{display:grid;flex:1;padding:0 10px 10px}.fx-go+.fx-mn{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+.fx-mn a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;border-top:1px solid #0f1a3026;padding:6px 10px;font-weight:600;font-size:16px;line-height:1.3}
+.fx-mn a::after{content:"→";opacity:.5}
+.fx-c a:hover{background:#fff}
+.fx a:focus-visible{outline:3px solid #7fb0ff;outline-offset:-3px}
+.fx .g{opacity:.3;transform:scale(.86);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .5s,transform .5s}
+.fx .g.on{opacity:1;transform:none}.fx .g.now{transform:scale(1.14)}
+.fx .belt{stroke-dasharray:14 16;animation:fxb 1s linear infinite}@keyframes fxb{to{stroke-dashoffset:-30}}
+.fx.still .belt{animation-play-state:paused}
+.arw2{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:17px}.arw2:hover .arw{background:#fff;color:var(--night)}.fx-st small{display:block;font-size:16px;font-weight:700;color:var(--ac);margin-top:3px}.logo .ti b{color:var(--navy);margin-left:4px}.fx-go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 10px 10px;padding:12px;border-radius:12px;background:#fff}.fx-go b,.fx-go .lk{grid-column:1/-1;text-align:center}.fx-go b{font-size:17px}.fx-go .btn{padding:10px 6px}.fx-go .lk{font-size:13px;font-weight:700;padding:4px}
+@media(max-width:760px){.fx{padding-top:4px}.fx-fam{grid-template-columns:minmax(0,1fr);gap:10px}.fx-c .h{min-height:56px}.fx-mn{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}.fx-mn a{font-size:14px;padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.fx *{animation:none!important;transition:none!important}}
+/* 다른 화면의 휴대전화 머리: 이름을 두 줄로 접어 상담·SPACE 단추 자리를 둔다 */
+@media(max-width:640px){body:not(.home) .logo .ti{font-size:14px;line-height:1.25}body:not(.home) .logo .ti b{display:block;margin-left:0}}

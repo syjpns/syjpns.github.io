@@ -64,3 +64,28 @@
   });
   if (q) q.addEventListener('input', apply);
 })();
+
+// 첫 화면 「부자의 생각지도」 공장: 배운다 → 생각한다 → 실행한다 → 나눈다(2026.12.22.)
+(function () {
+const R=document.getElementById('fx');if(!R)return;const q=s=>R.querySelector(s);
+const STEP=[["배운다","지식"],["생각한다","지도"],["실행한다","변화"],["나눈다","풍요"]];
+const book=`<path d="M-34-46c14-6 26-4 34 3v44c-8-7-20-9-34-3zM34-46c-14-6-26-4-34 3v44c8-7 20-9 34-3z" fill="var(--ob)"/><path d="M0-43V1M-26-34l18 3M-26-22l18 3M26-34l-18 3M26-22l-18 3" stroke="var(--ob2)" stroke-width="3" fill="none"/>`;
+const map=`<path d="M-36-50l24 8 24-8 24 8v46l-24-8-24 8-24-8z" fill="var(--ob)"/><path d="M-12-42V4M12-50V-4" stroke="var(--gr)" stroke-width="2"/><path d="M-28-12c10-22 20 8 30-10s10-14 20-14" fill="none" stroke="var(--ob2)" stroke-width="4" stroke-dasharray="6 5"/><circle cx="24" cy="-34" r="6" fill="var(--ac)"/>`;
+const done=`<path d="M-26-58h46a6 6 0 0 1 6 6V0h-46a6 6 0 0 1-6-6z" fill="var(--ob2)"/><path d="M-20-12h46V0h-46a6 6 0 0 1 0-12z" fill="var(--ob)"/><path d="M2-50l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="var(--ac)"/>`;
+const play=`<rect x="-40" y="-56" width="80" height="50" rx="9" fill="var(--ob)"/><path d="M-9-44l22 13-22 13z" fill="#e0402f"/><path d="M-20 0h40" stroke="var(--ob)" stroke-width="6" stroke-linecap="round"/>`;
+const wide=matchMedia("(min-width:761px)"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let X,gs,tk,step=0,timer,mv=0;
+const draw=()=>{const W=wide.matches?1280:800,n=wide.matches?10:7,s=wide.matches?1.6:1.4,w=(W-170)/n;X=[0,1,2,3].map(i=>W*(i+.5)/4);
+ const wh=wide.matches?12:7;
+ q(".fx-big").innerHTML=`<svg viewBox="0 10 ${W} 274" aria-hidden="true"><path d="M30 220V96${`l${w}-46v46`.repeat(n)}h110V220z" fill="var(--far)"/><path d="M${W-100} 100l6-78h38l6 78z" fill="var(--far)"/><rect y="220" width="${W}" height="34" rx="17" fill="var(--gr)"/><path class="belt" d="M18 237H${W-18}" stroke="var(--b)" stroke-width="4"/>${[...Array(wh)].map((_,i)=>`<circle cx="${40+(W-80)*i/(wh-1)}" cy="270" r="12" fill="var(--gr)"/>`).join("")}${[book,map,done,play].map((o,i)=>`<g transform="translate(${X[i]} 214)"><g class="g"><g transform="scale(${s})">${o}</g></g></g>`).join("")}<circle class="tk" cx="${X[step]}" cy="237" r="13" fill="var(--ac)" stroke="var(--b)" stroke-width="4"/></svg>`;
+ gs=[...R.querySelectorAll(".g")];tk=q(".tk")};
+q(".fx-st").innerHTML=STEP.map(s=>`<div><b>${s[0]}</b><small>${s[1]}</small></div>`).join("");
+const st=[...q(".fx-st").children];
+const move=to=>{const id=++mv,from=to===X[0]?to:+tk.getAttribute("cx");if(calm||from===to)return tk.setAttribute("cx",to);const t0=performance.now();
+ const f=t=>{if(id!==mv)return;const k=Math.min(1,(t-t0)/800),e=k<.5?2*k*k:1-((2-2*k)**2)/2;tk.setAttribute("cx",from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const show=()=>{[st,gs].forEach(a=>a.forEach((e,i)=>{e.classList.toggle("on",calm||i<=step);e.classList.toggle("now",calm||i===step)}));move(X[step])};
+const run=v=>{clearInterval(timer);R.classList.toggle("still",!v);if(v)timer=setInterval(()=>{step=(step+1)%4;show()},2400)};
+draw();show();wide.addEventListener("change",()=>{mv++;draw();show()});
+/* 화면에 보일 때만 움직인다 */
+new IntersectionObserver(e=>run(!calm&&e[e.length-1].isIntersecting)).observe(q('.fx-big'));
+})();

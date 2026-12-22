@@ -231,7 +231,7 @@ main>.sec:last-child{padding-bottom:50px}
 /* 첫 화면 「부자의 생각지도」 공장(2026.12.22.) */
 .fx{--b:#0b1220;--f:#fff;--m:#c3cde0;--far:#1c2d50;--gr:#2a4070;--ob:#f3ead3;--ob2:#7fa6dd;--ac:#e2b84f;--dk:#0f1a30;background:var(--b);color:var(--f);padding:14px 0 44px}
 .fx *{box-sizing:border-box;min-width:0}
-.home .in,.fx-w{max-width:1360px}.home .hd .r1 .spc{position:static;transform:none;margin-left:auto}.fx-w{margin:auto;padding:0 clamp(18px,4vw,40px)}
+.home .in,.fx-w{max-width:1360px}.home .hd .r1 .spc{position:static;transform:none;margin-left:auto}.home .hd .r1 .spc+.spc{margin-left:0}.fx-w{margin:auto;padding:0 clamp(18px,4vw,40px)}
 @media(min-width:961px){.home .hero .in,.fx-top{display:grid;grid-template-columns:clamp(300px,26.5vw,360px) minmax(0,1fr);gap:56px;align-items:center}.home .hero .in{padding-top:36px;padding-bottom:30px}.home .yt.wide{width:100%}}
 /* 위 줄: 왼쪽 글은 「선유재」 줄, 오른쪽 공장은 영상 줄에 맞춘다(열 너비를 첫 영상 칸과 함께 쓴다) */
 .fx h2{font-size:clamp(30px,4vw,46px);line-height:1.15;margin:0}
@@ -277,3 +277,5 @@ main>.sec:last-child{padding-bottom:50px}
 @media(prefers-reduced-motion:reduce){.fx *{animation:none!important;transition:none!important}}
 /* 다른 화면의 휴대전화 머리: 이름을 두 줄로 접어 상담·SPACE 단추 자리를 둔다 */
 @media(max-width:640px){body:not(.home) .logo .ti{font-size:14px;line-height:1.25}body:not(.home) .logo .ti b{display:block;margin-left:0}}
+/* 첫 화면 휴대전화: 세무사님 단추 두 개가 보일 때만 이름을 두 줄로 접는다(고객 화면은 그대로, 2026.12.22.) */
+@media(max-width:640px){.home .r1:has(.spc:not([hidden])) .logo .ti{font-size:14px;line-height:1.25}.home .r1:has(.spc:not([hidden])) .logo .ti b{display:block;margin-left:0}}

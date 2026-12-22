@@ -18,14 +18,14 @@
   document.head.appendChild(s);
 })();
 
-// 선유재 SPACE 단추(2026.12.21.): 고객에게는 숨기고, 세무사님 브라우저에서만 보인다.
+// 선유재 SPACE·사무소 업무판 단추(2026.12.21., 업무판 12.22.): 고객에게는 숨기고, 세무사님 브라우저에서만 보인다.
 // 그 브라우저에서 한 번 주소 끝에 ?syj=on 을 붙여 열면 켜지고(이 브라우저에 기억), ?syj=off 로 끈다.
 (function () {
-  var a = document.getElementById('spc'), k = 'syjSpace';
+  var k = 'syjSpace';
   try {
     var m = location.search.match(/[?&]syj=(on|off)\b/);
     if (m) { if (m[1] === 'on') localStorage.setItem(k, '1'); else localStorage.removeItem(k); history.replaceState(null, '', location.pathname + location.hash); }
-    if (a && a.getAttribute('href') && localStorage.getItem(k) === '1') a.hidden = false;
+    if (localStorage.getItem(k) === '1') document.querySelectorAll('.spc').forEach(function (a) { if (a.getAttribute('href')) a.hidden = false; });
   } catch (e) {}
 })();
 

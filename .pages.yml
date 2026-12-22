@@ -1,0 +1,68 @@
+# Pages CMS(app.pagescms.org) 글쓰기 화면 설정
+media:
+  input: static/img
+  output: /img
+content:
+  - name: posts
+    label: 글
+    type: collection
+    path: content/posts
+    filename: "{fields.slug}.md"
+    view:
+      fields: [title, board, category, date]
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: date
+        label: 작성일
+        type: date
+        required: true
+      - name: board
+        label: 게시판
+        type: select
+        options:
+          values: ["전문지식 노트", "배경지식 노트", "강의 및 세미나"]
+        default: 전문지식 노트
+      - name: category
+        label: 분류
+        type: select
+        options:
+          creatable: true
+          values: ["이슈와 세금", "부동산과 세금", "세법개정 역사", "부동산대책 역사", "사업자와 세금", "메신저 영상", "선유재 Archive", "선유재 세금계산기", "생각지도", "글쓰기", "읽은책", "어떻게(How)", "이유(Why)", "무료", "유료", "강의요청"]
+      - name: summary
+        label: 목록에 보일 요약(비우면 본문 앞부분)
+        type: text
+      - name: thumb
+        label: 목록 그림(비우면 본문 첫 그림)
+        type: image
+      - name: draft
+        label: 숨기기(임시 저장)
+        type: boolean
+        default: false
+      - name: body
+        label: 본문
+        type: rich-text
+  - name: site
+    label: 사이트 설정(메뉴·접수 주소·영상)
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: youtube_id
+        label: 첫 화면 유튜브 영상 번호
+        type: string
+      - name: intake
+        label: 접수 화면 주소
+        type: string
+      - name: phone
+        label: 전화
+        type: string
+      - name: office_address
+        label: 사무소 주소
+        type: string

@@ -167,7 +167,7 @@ def page(title, body, cur='', d=0, desc='', path='/'):
  <div class="fbrand"><b>{esc(S['name'])}</b><span>{esc(S['tagline'])}<br>{esc(S['tagline2'])}</span></div>
  <div class="fhelp"><b>SERVICE &amp; HELP</b><a href="tel:{esc(S['phone'])}">{esc(S['phone'])}</a><span>({esc(S['hours'])})</span>
   <a class="fcta" href="{rel('/receiving_tax_advice', d)}">세금 상담 접수 →</a>
-  <span class="fadm"><a href="{rel('/screens', d)}">화면 한눈에</a><span class="adm" hidden><a href="{esc(S['office'])}" target="_blank" rel="noopener">관리자</a></span></span></div>
+  <span class="fadm adm" hidden><a href="{rel('/screens', d)}">화면 한눈에</a><a href="{esc(S['office'])}" target="_blank" rel="noopener">관리자</a></span></div>
  <div class="fco">{foot}</div>
 </div></footer>
 <script src="{rel('/site.js', d)}?v={VER}"></script>
@@ -276,7 +276,7 @@ home = f'''
 </section>
 <section class="sec in"><div class="sh"><h2>전문지식 노트</h2><a href="{rel('/knowledge_notes', 0)}">전체 보기 →</a></div>
  <div class="cards">{''.join(card(p, 0) for p in latest)}</div></section>
-<section class="sec in hflow"><div class="sh"><h2>접수부터 상담 · 신고까지</h2><a href="{rel('/screens', 0)}">홈페이지 · 접수 화면 한눈에 →</a></div>
+<section class="sec in hflow"><div class="sh"><h2>접수부터 상담 · 신고까지</h2><a class="adm" hidden href="{rel('/screens', 0)}">홈페이지 · 접수 화면 한눈에 →</a></div>
  <div class="doors">
   <a href="{esc(W)}"><b>세무상담예약</b><span>양도·재개발재건축·가족간거래·상속·기장·기타</span></a>
   <a href="{esc(W)}?type=filing"><b>세무신고의뢰</b><span>양도·증여·상속·종합소득·부가가치세 등</span></a>

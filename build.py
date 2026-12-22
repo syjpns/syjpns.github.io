@@ -276,7 +276,7 @@ home = f'''
 </section>
 <section class="sec in"><div class="sh"><h2>전문지식 노트</h2><a href="{rel('/knowledge_notes', 0)}">전체 보기 →</a></div>
  <div class="cards">{''.join(card(p, 0) for p in latest)}</div></section>
-<section class="sec in hflow"><div class="sh"><h2>접수부터 상담 · 신고까지</h2><a href="{rel('/screens', 0)}">홈페이지 · 고객 · 관리자 화면 한눈에 →</a></div>
+<section class="sec in hflow"><div class="sh"><h2>접수부터 상담 · 신고까지</h2><a href="{rel('/screens', 0)}">홈페이지 · 접수 화면 한눈에 →</a></div>
  <div class="doors">
   <a href="{esc(W)}"><b>세무상담예약</b><span>양도·재개발재건축·가족간거래·상속·기장·기타</span></a>
   <a href="{esc(W)}?type=filing"><b>세무신고의뢰</b><span>양도·증여·상속·종합소득·부가가치세 등</span></a>
@@ -424,19 +424,19 @@ for root, _, fs in os.walk(OUT):
 print(f'만듦: 글 {len(posts)}편, 페이지 {len(urls)}개 → public\\')
 print(f'점검: 정글부킹 주소 {left}곳, 잔다 그림 서버(cloudfront) {jungle}곳')
 
-# 화면 한눈에(홈페이지 첫 화면 · 고객 접수 화면 · 관리자 화면)
-def scr(img, who, wcls, title, text, href, label, url):
-    return (f'<div class="scr"><div class="sbar"><i></i><i></i><i></i><span>{esc(url)}</span></div>'
+# 화면 한눈에(홈페이지 첫 화면 · 고객 접수 화면. 관리자 화면 칸은 .adm — 세무사님 브라우저에서만 보인다)
+def scr(img, who, wcls, title, text, href, label, url, adm=False):
+    return (f'<div class="scr{" adm" if adm else ""}"{" hidden" if adm else ""}><div class="sbar"><i></i><i></i><i></i><span>{esc(url)}</span></div>'
             f'<a href="{esc(href)}"{ext(href)}><img loading="lazy" src="{rel("/img/" + img, 1)}" alt="{esc(title)}"></a>'
             f'<div class="scap"><span class="who {wcls}">{esc(who)}</span><h3>{esc(title)}</h3><p>{text}</p>'
             f'<a href="{esc(href)}"{ext(href)}>{esc(label)}</a></div></div>')
-body = pagehead('홈페이지 · 고객 · 관리자 화면 한눈에', 'Screens at a Glance', '고객은 홈페이지 첫 화면의 접수 단추로 접수 화면에 들어와 접수하고, 접수 내용은 구글 시트에 저장되어 사무실 관리자 화면에 나타납니다.') + f'''
+body = pagehead('홈페이지 · 접수 화면 한눈에', 'Screens at a Glance', '고객은 홈페이지 첫 화면의 접수 단추로 접수 화면에 들어와 접수하고, 접수 내용은 사무실로 바로 전달됩니다.') + f'''
 <section class="sec in"><div class="scrs">
 {scr('screens_home.jpg', '누구나', 'g', '① 홈페이지 첫 화면', '「부자의 생각지도」와 박남석세무사·유튜브 TV·도서출판 선유재 세 칸, 그 아래 「접수부터 상담 · 신고까지」(상담·신고·강의·도서 단추와 5단계 흐름).', rel('/', 1), '첫 화면 보기 →', 'syjpns.com')}
 <div class="sarw"><b>→</b>상담 예약 · 신고 의뢰 단추</div>
 {scr('screens_cust.jpg', '고객', '', '② 고객 접수 화면', '세무상담예약·세무신고의뢰·강의&amp;세미나·도서주문. 종류 → 희망일 → 정보 입력 → 접수 완료, 「접수 조회」로 확인합니다.', W, '접수 화면 열기 ↗', '세금 상담 신고의뢰 접수')}
-<div class="sarw"><b>→</b>구글 시트 저장 · 사무실 알림</div>
-{scr('screens_admin.jpg', '세무사님 전용', 'a', '③ 관리자 화면', '확정 대기·다가오는 상담, 접수 목록 상태 바꾸기, 판매 현황. 사무소 구글 계정으로만 열리며, 그림은 예시 자료입니다.', S['office'], '관리자 화면 열기 ↗', '사무소 업무판')}
+<div class="sarw adm" hidden><b>→</b>구글 시트 저장 · 사무실 알림</div>
+{scr('screens_admin.jpg', '세무사님 전용', 'a', '③ 관리자 화면', '확정 대기·다가오는 상담, 접수 목록 상태 바꾸기, 판매 현황. 사무소 구글 계정으로만 열리며, 그림은 예시 자료입니다.', S['office'], '관리자 화면 열기 ↗', '사무소 업무판', True)}
 </div>
-<p class="small">관리자 화면은 사무소 구글 계정으로 로그인한 경우에만 열립니다. 다른 분이 누르면 열리지 않습니다.</p></section>'''
+<p class="small adm" hidden>관리자 화면은 사무소 구글 계정으로 로그인한 경우에만 열립니다. 다른 분이 누르면 열리지 않습니다.</p></section>'''
 write('/screens', page('화면 한눈에', body, '/screens', 1, path='/screens'))

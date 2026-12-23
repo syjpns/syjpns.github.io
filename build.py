@@ -97,7 +97,7 @@ def board_path(board): return S['boards'].get(board, {}).get('path', '/knowledge
 
 
 # ---------- 틀 ----------
-HOME_NAV = ('/seonyujae', '/knowledge_notes', '/background_notes')  # 메뉴는 모든 화면에서 이 셋만(나머지는 첫 화면 세 칸에 있다, 첫 화면 2026.12.22., 안쪽 화면 12.23. 세무사님 지시)
+HOME_NAV = ('/seonyujae', '/knowledge_notes', '/tax_information_assistant', '/background_notes')  # 메뉴는 모든 화면에서 이 넷만(부동산 세금 도우미는 2026.12.23. 더함)(나머지는 첫 화면 세 칸에 있다, 첫 화면 2026.12.22., 안쪽 화면 12.23. 세무사님 지시)
 
 def nav_html(cur, d):
     # 2026.12.21. 세무사님 지시: 하위 메뉴를 단추(▾)로 숨기지 않고 모두 펼쳐 보인다. 묶음 사이는 세로줄(li.g)로 나눈다.
@@ -277,6 +277,9 @@ tv = ''.join(tv_item(v, i == 0) for i, v in enumerate(S.get('tv_videos', [])))
 FX = [('배운다', '지식', '세금지식 노트', rel('/knowledge_notes', 0)), ('생각한다', '지도', '배경지식 노트', rel('/background_notes', 0)),
       ('실행한다', '변화', '세금 상담 접수', rel('/receiving_tax_advice', 0)), ('나눈다', '풍요', '유튜브 TV', YT_CH)]
 fx_st = ''.join(f'<a href="{esc(h)}"{ext(h)} title="{c}" aria-label="{a} · {b} — {c}"><b>{a}</b><small>{b}</small></a>' for a, b, c, h in FX)
+# 「Archive 자료」 화면은 숨김(2026.12.23. 세무사님 지시). 다시 보이려면 site.json의 archive_public을 true로
+ARC = S.get('archive_public')
+ARC_LINK = f'<a href="{rel("/archive", 0)}">Archive 자료</a>' if ARC else ''
 home = f'''
 <section class="hero"><div class="stars"></div><div class="in">
  <div class="txt"><h1>{esc(S['name'])}</h1><p>{esc(S['tagline'])}<br>{esc(S['tagline2'])}</p>
@@ -291,7 +294,7 @@ home = f'''
   <div class="fx-c"><a class="h" href="{rel('/buy_a_book', 0)}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5c6-2 10-1 13 2v21c-3-3-7-4-13-2zM30 5c-6-2-10-1-13 2v21c3-3 7-4 13-2z" fill="currentColor"/></svg><span><small>도서출판</small>선유재</span></a>
    <a class="fx-bk" href="{rel('/buy_a_book', 0)}"><img src="{rel('/img/book_2026.jpg', 0)}" alt="『2026 부동산 세금의 생각지도』 표지" width="458" height="675"><span><b>2026 부동산 세금의 생각지도</b><small>박남석 지음</small><em>도서구매 →</em></span></a><div class="fx-mn x1"><a href="{rel('/lectures_and_seminars', 0)}">강의 및 세미나</a></div></div>
   <div class="fx-c"><a class="h" href="{rel('/receiving_tax_advice', 0)}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="7" fill="currentColor"/><path d="M3 30c0-15 26-15 26 0z" fill="currentColor"/></svg><span><small>선유재 메신저</small>박남석세무사</span></a>
-   <div class="fx-go"><b>세금 상담 접수</b><a class="btn gold" href="{esc(W)}">상담 예약</a><a class="btn line2" href="{esc(W)}?type=filing">신고 의뢰</a><a class="lk" href="{rel('/receiving_tax_advice', 0)}">접수 흐름 · 접수 조회 →</a></div><div class="fx-mn"><a href="{rel('/archive', 0)}">Archive 자료</a><a href="{esc(S['rulings_dashboard'])}" target="_blank" rel="noopener">예규·판례 대시보드</a><a href="{rel('/tax_information_assistant', 0)}">부동산 세금 도우미</a><a href="{rel('/tax_calculator', 0)}">선유재 세금계산기</a></div></div>
+   <div class="fx-go"><b>세금 상담 접수</b><a class="btn gold" href="{esc(W)}">상담 예약</a><a class="btn line2" href="{esc(W)}?type=filing">신고 의뢰</a><a class="lk" href="{rel('/receiving_tax_advice', 0)}">접수 흐름 · 접수 조회 →</a></div><div class="fx-mn">{ARC_LINK}<a href="{esc(S['rulings_dashboard'])}" target="_blank" rel="noopener">예규·판례 대시보드</a><a href="{rel('/tax_information_assistant', 0)}">부동산 세금 도우미</a><a href="{rel('/tax_calculator', 0)}">선유재 세금계산기</a></div></div>
   <div class="fx-c"><a class="h" href="{esc(YT_CH)}" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect y="5" width="32" height="22" rx="7" fill="#e62117"/><path d="M13 10l9 6-9 6z" fill="#fff"/></svg><span><small>선유재</small>유튜브 TV</span></a>
    <div class="tv">{tv}</div><div class="fx-mn x1"><a href="{esc(YT_CH)}" target="_blank" rel="noopener">유튜브 채널 보기</a></div></div>
  </div>
@@ -348,7 +351,7 @@ body = pagehead('선유재 Archive', 'Seonyujae Archive', '예규·판례와 세
 <a class="feature" href="{esc(S['rulings_dashboard'])}" target="_blank" rel="noopener"><b>예규·판례 대시보드 ↗</b><span>쟁점별 예규·판례를 한눈에 찾아보는 대시보드입니다.</span></a>
 <a class="feature" href="{rel('/tax_information_assistant', 1)}"><b>부동산 세금 도우미 →</b><span>민원서류 발급, 기준시가 조회, 정부 사이트 바로가기 모음</span></a>
 {listing(arch, 1, False) if arch else ''}</section>'''
-write('/archive', page('선유재 Archive', body, '/archive', 1, path='/archive'))
+if ARC: write('/archive', page('선유재 Archive', body, '/archive', 1, path='/archive'))
 
 calc = [p for p in posts if p['category'] == '선유재 세금계산기']
 calcs = ''.join(f'<a class="feature" href="{esc(u)}" target="_blank" rel="noopener"><b>{esc(t)} ↗</b><span>{esc(o)}</span></a>' for t, o, u in S['calculators'])
@@ -454,7 +457,7 @@ for i, p in enumerate(posts):
 
 # 404, 검색엔진용
 open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(page('페이지를 찾을 수 없습니다', '<section class="phead"><div class="in"><h1>페이지를 찾을 수 없습니다</h1><p>주소가 바뀌었거나 지워진 글입니다. <a href="/">첫 화면으로</a></p></div></section>', '', 0))
-urls = ['/'] + [b['path'] for n, b in S['boards'].items() if by_board.get(n) and '#' not in b['path']] + ['/archive', '/tax_calculator', '/tax_information_assistant', '/seonyujae', '/buy_a_book', '/receiving_tax_advice'] + ['/article/' + p['slug'] for p in posts]
+urls = ['/'] + [b['path'] for n, b in S['boards'].items() if by_board.get(n) and '#' not in b['path']] + (['/archive'] if ARC else []) + ['/tax_calculator', '/tax_information_assistant', '/seonyujae', '/buy_a_book', '/receiving_tax_advice'] + ['/article/' + p['slug'] for p in posts]
 open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{S["base_url"]}{u}</loc></url>' for u in urls) + '</urlset>')
 open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\nSitemap: {S["base_url"]}/sitemap.xml\n')
 open(os.path.join(OUT, 'CNAME'), 'w').write('syjpns.com\n')

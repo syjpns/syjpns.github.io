@@ -198,16 +198,17 @@ def pagehead(title, eng, intro):
     return f'<section class="phead"><div class="in"><small>{esc(eng)}</small><h1>{esc(title)}</h1><p>{esc(intro)}</p></div></section>'
 
 
-def listing(items, d, filt=True):
+def listing(items, d, filt=True, chip=True):  # chip=False: 분류 단추 없이 찾기 칸만
     if not items: return '<div class="soon"><b>첫 자료를 준비하고 있습니다.</b><span>차례로 채워 가겠습니다.</span></div>'  # 글이 없는 게시판
     cats = []
     for p in items:
         if p['category'] and p['category'] not in cats: cats.append(p['category'])
     chips = ''
     if filt:
-        chips = ('<div class="tools"><div class="chips"><button class="chip on" data-cat="">전체 <span>' + str(len(items)) + '</span></button>'
-                 + ''.join(f'<button class="chip" data-cat="{esc(c)}">{esc(c)} <span>{sum(1 for p in items if p["category"] == c)}</span></button>' for c in cats)
-                 + '</div><input class="q" type="search" placeholder="제목·내용 찾기" aria-label="글 찾기"></div>')
+        btns = ('<div class="chips"><button class="chip on" data-cat="">전체 <span>' + str(len(items)) + '</span></button>'
+                + ''.join(f'<button class="chip" data-cat="{esc(c)}">{esc(c)} <span>{sum(1 for p in items if p["category"] == c)}</span></button>' for c in cats) + '</div>') if chip else ''
+        chips = ('<div class="tools">' + btns
+                 + '<input class="q" type="search" placeholder="제목·내용 찾기" aria-label="글 찾기"></div>')
     return chips + '<div class="cards">' + ''.join(card(p, d) for p in items) + '</div><p class="none" hidden>찾는 글이 없습니다.</p>'
 
 
@@ -332,7 +333,7 @@ for name, b in S['boards'].items():
         extra = f'''<div class="notice"><div><b>강의 신청</b><span>모집 중인 강의는 신청 화면에서 고르실 수 있습니다. 소모임 강의 요청도 받습니다.</span></div>
  <div class="btns"><a class="btn gold" href="{esc(W)}?type=lecture">강의 신청하기</a><a class="btn line2" href="{esc(W)}?type=order">교재 구입하기</a></div></div>
  <ul class="perk"><li>♠ 선유재 홈페이지에서 교재 구입 시 20% 할인</li><li>☘ 교재 구입 시 저자의 강의 수강료 40,000원 할인</li></ul>'''
-    body = pagehead(name, b['eng'], b['intro']) + f'<section class="sec in">{extra}{listing(items, d)}</section>' + cta_band(d)
+    body = pagehead(name, b['eng'], b['intro']) + f'<section class="sec in">{extra}{listing(items, d, chip=name != '세금지식 노트')}</section>' + cta_band(d)
     write(b['path'], page(name, body, b['path'], d, b['intro'], b['path']))
 
 # Archive · 세금계산기

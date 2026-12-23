@@ -136,6 +136,12 @@ def office_html(cur):
     return f'\n <a class="spc" hidden href="{esc(S["office"])}" target="_blank" rel="noopener" aria-label="상담·신고 관리"><span class="spl">상담·신고 </span>관리 ↗</a>'
 
 
+def own_study(cur):
+    # 첫 화면 메뉴 줄 오른쪽의 공부하기 단추(2026.12.23. 세무사님 지시): SPACE 단추처럼 세무사님 브라우저에서만 보인다. 주소는 site.json의 study
+    if cur != '/': return ''
+    return '<div class="stb">' + ''.join(f'<a class="spc" hidden href="{esc(x["href"])}" target="_blank" rel="noopener">{esc(x["label"])} ↗</a>' for x in S.get('study', [])) + '</div>'
+
+
 def ext(h): return ' target="_blank" rel="noopener"' if h.startswith('http') else ''
 
 
@@ -162,7 +168,7 @@ def page(title, body, cur='', d=0, desc='', path='/'):
  <a class="logo" href="{rel('/', d)}"><img class="mark" src="{rel('/img/logo_syj.png', d)}" alt="선유재 仙由材 로고" width="34" height="46"><span class="ti">선유재 <b>부자의 생각지도</b></span></a>
  {space_html(cur)}{office_html(cur)}
 </div>
-<nav class="bar" aria-label="주 메뉴"><div class="in">{nav_html(cur, d)}</div></nav>
+<nav class="bar" aria-label="주 메뉴"><div class="in">{nav_html(cur, d)}{own_study(cur)}</div></nav>
 </header>
 <main>{body}</main>
 <footer class="ft"><div class="in">

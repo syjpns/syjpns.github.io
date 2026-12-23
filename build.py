@@ -96,7 +96,7 @@ def board_path(board): return S['boards'].get(board, {}).get('path', '/knowledge
 
 
 # ---------- 틀 ----------
-HOME_NAV = ('/seonyujae', '/knowledge_notes', '/background_notes')  # 첫 화면 메뉴는 이 셋만(나머지는 첫 화면 세 칸에 있다, 2026.12.22.)
+HOME_NAV = ('/seonyujae', '/knowledge_notes', '/background_notes', '/ai_notes')  # 첫 화면 메뉴는 이 넷만(나머지는 첫 화면 세 칸에 있다, 2026.12.22.)
 
 def nav_html(cur, d):
     # 2026.12.21. 세무사님 지시: 하위 메뉴를 단추(▾)로 숨기지 않고 모두 펼쳐 보인다. 묶음 사이는 세로줄(li.g)로 나눈다.
@@ -198,6 +198,7 @@ def pagehead(title, eng, intro):
 
 
 def listing(items, d, filt=True):
+    if not items: return '<div class="soon"><b>첫 글을 준비하고 있습니다.</b><span>차례로 채워 가겠습니다.</span></div>'  # 글이 없는 게시판
     cats = []
     for p in items:
         if p['category'] and p['category'] not in cats: cats.append(p['category'])
@@ -437,7 +438,7 @@ for i, p in enumerate(posts):
 
 # 404, 검색엔진용
 open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(page('페이지를 찾을 수 없습니다', '<section class="phead"><div class="in"><h1>페이지를 찾을 수 없습니다</h1><p>주소가 바뀌었거나 지워진 글입니다. <a href="/">첫 화면으로</a></p></div></section>', '', 0))
-urls = ['/'] + [b['path'] for b in S['boards'].values()] + ['/archive', '/tax_calculator', '/tax_information_assistant', '/seonyujae', '/buy_a_book', '/receiving_tax_advice'] + ['/article/' + p['slug'] for p in posts]
+urls = ['/'] + [b['path'] for n, b in S['boards'].items() if by_board.get(n)] + ['/archive', '/tax_calculator', '/tax_information_assistant', '/seonyujae', '/buy_a_book', '/receiving_tax_advice'] + ['/article/' + p['slug'] for p in posts]
 open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{S["base_url"]}{u}</loc></url>' for u in urls) + '</urlset>')
 open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\nSitemap: {S["base_url"]}/sitemap.xml\n')
 open(os.path.join(OUT, 'CNAME'), 'w').write('syjpns.com\n')

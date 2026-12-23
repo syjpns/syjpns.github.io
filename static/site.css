@@ -169,6 +169,7 @@ table.info th{width:42%;color:#475467;font-weight:600}
 .crumb{margin:0;font-size:14px;color:var(--gold2);font-weight:700}
 .post h1{font-size:clamp(24px,3vw,32px);line-height:1.4;margin:6px 0 4px}
 .meta{color:#98a2b3;font-size:14px;margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.soon{padding:56px 20px;text-align:center;background:#fbf5e6;border-radius:16px;color:#5b5b5b}.soon b{display:block;font-size:20px;color:#141d38;margin-bottom:6px}
 .oldnote{margin:0 0 24px;padding:14px 18px;background:#fbf5e6;border-left:4px solid #c9a24a;border-radius:0 10px 10px 0;font-size:15.5px;line-height:1.65;color:#3b3320;word-break:keep-all}
 .oldnote b{display:block;color:#141d38}.oldnote a{color:#1f3a66;font-weight:700;text-decoration:underline;white-space:nowrap;margin-right:10px}
 .body{font-size:16.5px;line-height:1.85;overflow-wrap:anywhere}
@@ -288,3 +289,5 @@ main>.sec:last-child{padding-bottom:50px}
 @media(max-width:640px){body:not(.home) .logo .ti{font-size:14px;line-height:1.25}body:not(.home) .logo .ti b{display:block;margin-left:0}}
 /* 첫 화면 휴대전화: 세무사님 단추 두 개가 보일 때만 이름을 두 줄로 접는다(고객 화면은 그대로, 2026.12.22.) */
 @media(max-width:640px){.home .r1:has(.spc:not([hidden])) .logo .ti{font-size:14px;line-height:1.25}.home .r1:has(.spc:not([hidden])) .logo .ti b{display:block;margin-left:0}}
+/* 휴대전화 첫 화면: 메뉴 네 개(선유재·전문·배경·AI지식 노트)를 한 줄에 */
+@media(max-width:640px){.home .bar .nav{gap:0}.home .bar .m{padding:6px 5px;font-size:13px}}

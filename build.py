@@ -66,11 +66,11 @@ def md(t):  # 아주 작은 마크다운 변환(글쓰기 화면이 마크다운
     return '\n'.join(out)
 
 
-posts = []
+posts, hidden = [], []  # hidden: 숨긴 글(draft: true)
 for fn in sorted(os.listdir(os.path.join(C, 'posts'))):
     if fn.endswith('.md'):
         p = parse_post(os.path.join(C, 'posts', fn))
-        if not p.get('draft'): posts.append(p)
+        (hidden if p.get('draft') else posts).append(p)
 posts.sort(key=lambda p: p['date'], reverse=True)
 
 
@@ -198,6 +198,12 @@ def pagehead(title, eng, intro):
     return f'<section class="phead"><div class="in"><small>{esc(eng)}</small><h1>{esc(title)}</h1><p>{esc(intro)}</p></div></section>'
 
 
+def study_html():
+    # 법령 공부하기 단추(2026.12.23. 세무사님 지시): 지금은 세무사님 브라우저에서만 보인다(.adm). 공개할 때 site.json의 study_public을 true로 바꾼다
+    pub = S.get('study_public')
+    return ''.join(f'<a class="stu{"" if pub else " adm"}"{"" if pub else " hidden"} href="{esc(x["href"])}" target="_blank" rel="noopener">{esc(x["label"])} ↗</a>' for x in S.get('study', []))
+
+
 def listing(items, d, filt=True, chip=True):  # chip=False: 분류 단추 없이 찾기 칸만
     if not items: return '<div class="soon"><b>첫 자료를 준비하고 있습니다.</b><span>차례로 채워 가겠습니다.</span></div>'  # 글이 없는 게시판
     cats = []
@@ -206,7 +212,7 @@ def listing(items, d, filt=True, chip=True):  # chip=False: 분류 단추 없이
     chips = ''
     if filt:
         btns = ('<div class="chips"><button class="chip on" data-cat="">전체 <span>' + str(len(items)) + '</span></button>'
-                + ''.join(f'<button class="chip" data-cat="{esc(c)}">{esc(c)} <span>{sum(1 for p in items if p["category"] == c)}</span></button>' for c in cats) + '</div>') if chip else ''
+                + ''.join(f'<button class="chip" data-cat="{esc(c)}">{esc(c)} <span>{sum(1 for p in items if p["category"] == c)}</span></button>' for c in cats) + '</div>') if chip else '<div class="stus">' + study_html() + '</div>'
         chips = ('<div class="tools">' + btns
                  + '<input class="q" type="search" placeholder="제목·내용 찾기" aria-label="글 찾기"></div>')
     return chips + '<div class="cards">' + ''.join(card(p, d) for p in items) + '</div><p class="none" hidden>찾는 글이 없습니다.</p>'
@@ -341,7 +347,7 @@ arch = [p for p in posts if p['category'] == '선유재 Archive']
 body = pagehead('선유재 Archive', 'Seonyujae Archive', '예규·판례와 세법 자료를 모아 두는 곳입니다.') + f'''<section class="sec in">
 <a class="feature" href="{esc(S['rulings_dashboard'])}" target="_blank" rel="noopener"><b>예규·판례 대시보드 ↗</b><span>쟁점별 예규·판례를 한눈에 찾아보는 대시보드입니다.</span></a>
 <a class="feature" href="{rel('/tax_information_assistant', 1)}"><b>부동산 세금 도우미 →</b><span>민원서류 발급, 기준시가 조회, 정부 사이트 바로가기 모음</span></a>
-{listing(arch, 1, False)}</section>'''
+{listing(arch, 1, False) if arch else ''}</section>'''
 write('/archive', page('선유재 Archive', body, '/archive', 1, path='/archive'))
 
 calc = [p for p in posts if p['category'] == '선유재 세금계산기']
@@ -453,6 +459,20 @@ open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml versi
 open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\nSitemap: {S["base_url"]}/sitemap.xml\n')
 open(os.path.join(OUT, 'CNAME'), 'w').write('syjpns.com\n')
 open(os.path.join(OUT, '.nojekyll'), 'w').write('')
+
+# 숨긴 글 모음(2026.12.23.): 내 컴퓨터에서만 만든다. 홈페이지에는 올리지 않는다
+if not os.environ.get('GITHUB_ACTIONS'):
+    hidden.sort(key=lambda p: p['date'], reverse=True)
+    hs = {p['slug'] for p in hidden}
+    def hb(b):
+        b = re.sub(r'src="/', 'src="static/', b)
+        return re.sub(r'href="/([^"]*)"', lambda m: f'href="#{m.group(1)[8:]}"' if m.group(1)[8:].strip('/') in hs else f'href="https://syjpns.github.io/{m.group(1)}" target="_blank"', b)
+    kinds = list(dict.fromkeys(p['category'] or p['board'] for p in hidden))
+    toc = ''.join(f'<h2>{esc(k)}</h2><ul>' + ''.join(f'<li><time>{esc(p["date"].replace("-", "."))}</time><a href="#{esc(p["slug"])}">{esc(p["title"])}</a></li>' for p in hidden if (p['category'] or p['board']) == k) + '</ul>' for k in kinds)
+    arts = ''.join(f'<article id="{esc(p["slug"])}"><h2>{esc(p["title"])}</h2><p class="m">{esc(p["date"].replace("-", "."))} · {esc(p["category"] or p["board"])} · 파일 content\\posts\\{esc(p["slug"])}.md · <a href="#top">목록으로 ↑</a></p>{hb(p["body"])}</article>' for p in hidden)
+    open(os.path.join(HERE, '숨긴글_모음.html'), 'w', encoding='utf-8').write(f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>숨긴 글 모음</title>
+<style>body{{font:16px/1.75 "Noto Sans KR","Malgun Gothic",sans-serif;color:#141d38;max-width:900px;margin:0 auto;padding:32px 20px;overflow-wrap:anywhere}}h1{{margin:0}}h2{{font-size:20px;margin:28px 0 8px}}ul{{margin:0;padding-left:20px}}#toc ul{{list-style:none;padding:0}}#toc li{{display:flex;gap:14px;padding:5px 0;border-bottom:1px solid #e6e8ee}}time,.m{{color:#667085;font-size:14px;white-space:nowrap}}.m{{white-space:normal}}a{{color:#1d4f91}}article{{border-top:3px solid #c8a14a;margin-top:48px}}img{{max-width:100%;height:auto}}table{{border-collapse:collapse;max-width:100%}}td,th{{border:1px solid #ccc;padding:4px 8px}}</style></head>
+<body id="top"><h1>숨긴 글 모음</h1><p>홈페이지에서 숨긴 글 {len(hidden)}편입니다. 제목을 누르면 내용으로 갑니다. 낱말로 찾으려면 Ctrl+F를 누르세요.</p><div id="toc">{toc}</div>{arts}</body></html>''')
 
 # 점검
 left = 0; jungle = 0

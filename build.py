@@ -281,7 +281,7 @@ fx_st = ''.join(f'<a href="{esc(h)}"{ext(h)} title="{c}" aria-label="{a} · {b} 
 ARC = S.get('archive_public')
 ARC_LINK = f'<a href="{rel("/archive", 0)}">Archive 자료</a>' if ARC else ''
 home = f'''
-<section class="hero"><div class="stars"></div><div class="in">
+<section class="hero"><div class="day" aria-hidden="true"></div><div class="stars"></div><div class="in">
  <div class="txt"><h1>{esc(S['name'])}</h1><p>{esc(S['tagline'])}<br>{esc(S['tagline2'])}</p>
   <a class="arw2" href="{rel('/seonyujae', 0)}"><span class="arw" aria-hidden="true">→</span>선유재 소개</a></div>
 {hero_media}

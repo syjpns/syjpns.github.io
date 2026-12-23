@@ -24,8 +24,7 @@
     {"label": "선유재", "href": "/seonyujae"},
     {"label": "선유재 지식노트", "sub": [
       {"label": "전문지식 노트", "href": "/knowledge_notes"},
-      {"label": "배경지식 노트", "href": "/background_notes"},
-      {"label": "AI지식 노트", "href": "/ai_notes"}]},
+      {"label": "배경지식 노트", "href": "/background_notes"}]},
     {"label": "선유재 Archive", "sub": [
       {"label": "Archive 자료", "href": "/archive"},
       {"label": "예규·판례 대시보드", "href": "https://claude.ai/artifact/E986GbyFD59aGbu3fLsNoe"},
@@ -40,7 +39,7 @@
       "intro": "세금과 관련된 최근의 이슈, 양도세·취득세·상속세·증여세·종부세 등 부동산 관련 세금, 부가가치세·소득세·법인세 등 사업 관련 세금에 대한 정보·지식·생각·경험·실무사례를 제공합니다."},
     "배경지식 노트": {"path": "/background_notes", "eng": "Background Insights",
       "intro": "내 사업과 삶에 연결할 수 있는 지식을 소개하는 곳입니다. 자기계발·사업·인문학·철학·역사·예술, 그리고 AI에 관한 책과 글, 영상을 나눕니다."},
-    "AI지식 노트": {"path": "/ai_notes", "eng": "AI Insights",
+    "AI지식 노트": {"path": "/background_notes#ai", "eng": "AI Insights",
       "intro": "AI를 공부하는 분들께 도움이 될 만한 자료를 소개하는 곳입니다.",
       "quote": "AI가 인간을 대체하는 것이 아니라, AI를 활용하는 인간이 AI를 활용하지 않는 인간을 대체할 것이다.",
       "quote_by": "카림 라카니(Karim Lakhani) 하버드 경영대학원 교수",

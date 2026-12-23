@@ -306,3 +306,8 @@ main>.sec:last-child{padding-bottom:50px}
 .hero .day{position:absolute;inset:0;opacity:0;transition:opacity .4s linear;pointer-events:none;background:radial-gradient(ellipse 38% 95% at 67% 30%,#ffc469 0%,#f39a55 45%,#f39a5500 100%),linear-gradient(180deg,#2a5f9e 0%,#3a6ca6 60%,#4d6296 82%,#a8705c 100%)}
 .hero .stars{transition:opacity .4s linear}.hero p{color:#f1f5fa}
 @media(max-width:960px){.hero .day{background:radial-gradient(ellipse 95% 30% at 50% 76%,#ffc469 0%,#f39a55 45%,#f39a5500 100%),linear-gradient(180deg,#2a5f9e 0%,#3a6ca6 60%,#4d6296 82%,#a8705c 100%)}}
+/* 첫 화면 세무사님 전용 단추 네 개(2026.12.23. 세무사님 지시): 넓으면 오른쪽 위 두 줄 두 칸, 좁으면 공부하기 두 개가 메뉴 아래 한 줄 */
+.home .bar .in{position:relative}.stb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stb .spc{position:static;transform:none;padding:7px 6px;font-size:13px;text-align:center}
+.stb:has(.spc:not([hidden])){max-width:420px;margin:0 auto;padding:2px 0 8px}
+@media(min-width:1290px){.home .r1{gap:10px}.home .r1 .spc,.stb .spc{width:186px;padding:7px 6px;font-size:13.5px;text-align:center}.stb:has(.spc:not([hidden])){position:absolute;right:clamp(18px,4vw,40px);top:50%;transform:translateY(-50%);max-width:none;margin:0;padding:0;gap:10px;grid-template-columns:auto auto}}
+@media(max-width:380px){.stb{gap:6px}.stb .spc{font-size:12px;padding:7px 2px;letter-spacing:-.3px}}

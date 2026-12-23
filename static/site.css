@@ -293,4 +293,4 @@ main>.sec:last-child{padding-bottom:50px}
 /* 첫 화면 휴대전화: 세무사님 단추 두 개가 보일 때만 이름을 두 줄로 접는다(고객 화면은 그대로, 2026.12.22.) */
 @media(max-width:640px){.home .r1:has(.spc:not([hidden])) .logo .ti{font-size:14px;line-height:1.25}.home .r1:has(.spc:not([hidden])) .logo .ti b{display:block;margin-left:0}}
 /* 휴대전화 첫 화면: 메뉴 네 개(선유재·전문·배경·AI지식 노트)를 한 줄에 */
-@media(max-width:640px){.home .bar .nav{gap:0}.home .bar .m{padding:6px 5px;font-size:13px}}
+@media(max-width:640px){.bar .nav{gap:0}.bar .m{padding:6px 5px;font-size:13px}}

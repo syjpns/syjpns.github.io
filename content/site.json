@@ -21,6 +21,7 @@
     {"label": "사업자 조세법령 공부하기", "href": "https://claude.ai/artifact/5XhKmnuPD17FnfPgLLP2mr"}
   ],
   "study_public": false,
+  "archive_public": false,
   "phone": "02-567-0809",
   "hours": "09:00 ~ 18:00",
   "office_address": "서울시 강동구 올림픽로 620 (성내동 78-11) 예투빌딩 302호 (천호역 8번 출구)",
@@ -29,11 +30,11 @@
     {"label": "선유재", "href": "/seonyujae"},
     {"label": "선유재 지식노트", "sub": [
       {"label": "세금지식 노트", "href": "/knowledge_notes"},
+      {"label": "부동산 세금 도우미", "href": "/tax_information_assistant"},
       {"label": "배경지식 노트", "href": "/background_notes"}]},
     {"label": "선유재 Archive", "sub": [
       {"label": "Archive 자료", "href": "/archive"},
-      {"label": "예규·판례 대시보드", "href": "https://claude.ai/artifact/E986GbyFD59aGbu3fLsNoe"},
-      {"label": "부동산 세금 도우미", "href": "/tax_information_assistant"}]},
+      {"label": "예규·판례 대시보드", "href": "https://claude.ai/artifact/E986GbyFD59aGbu3fLsNoe"}]},
     {"label": "선유재 세금계산기", "href": "/tax_calculator"},
     {"label": "강의 및 세미나", "href": "/lectures_and_seminars"},
     {"label": "도서구매", "href": "/buy_a_book"},

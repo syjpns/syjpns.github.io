@@ -96,7 +96,7 @@ def board_path(board): return S['boards'].get(board, {}).get('path', '/knowledge
 
 
 # ---------- 틀 ----------
-HOME_NAV = ('/seonyujae', '/knowledge_notes', '/background_notes', '/ai_notes')  # 첫 화면 메뉴는 이 넷만(나머지는 첫 화면 세 칸에 있다, 2026.12.22.)
+HOME_NAV = ('/seonyujae', '/knowledge_notes', '/background_notes')  # 첫 화면 메뉴는 이 셋만(나머지는 첫 화면 세 칸에 있다, 2026.12.22.)
 
 def nav_html(cur, d):
     # 2026.12.21. 세무사님 지시: 하위 메뉴를 단추(▾)로 숨기지 않고 모두 펼쳐 보인다. 묶음 사이는 세로줄(li.g)로 나눈다.
@@ -255,7 +255,7 @@ else:
 
 # 첫 화면
 latest = by_board.get('전문지식 노트', [])[:6]
-# AI지식 노트는 배경지식 노트 안의 노트다(2026.12.23. 세무사님 지시): 배경지식 목록에 함께 나오고 「AI지식 노트」 단추로 거른다
+# AI지식 노트는 배경지식 노트 안의 노트다(2026.12.23. 세무사님 지시, 별도 페이지 없음 = 주소에 #ai): 배경지식 목록에 함께 나오고 「AI지식 노트」 단추로 거른다
 bg_all = sorted(by_board.get('배경지식 노트', []) + [dict(p, category='AI지식 노트') for p in by_board.get('AI지식 노트', [])], key=lambda p: p['date'], reverse=True)
 bg = bg_all[:6]
 # 유튜브 TV 칸: site.json의 tv_videos — 첫 영상은 크게(누르면 그 자리에서 재생), 나머지는 작은 그림 줄
@@ -317,16 +317,15 @@ write('/', page('', home, '/', 0, path='/'))
 
 # 게시판 목록
 for name, b in S['boards'].items():
+    if '#' in b['path']: continue  # 다른 게시판 안에 있는 노트(AI지식 노트)는 페이지를 만들지 않는다
     d = 1
     items = by_board.get(name, [])
     extra = ''
     if name == '배경지식 노트':
         items = bg_all
         ai = S['boards']['AI지식 노트']
-        extra = f'''<div class="notice"><div><b>AI지식 노트</b><span>{esc(ai['intro'])}</span></div>
- <div class="btns"><a class="btn line2" href="{rel(ai['path'], d)}">AI지식 노트 보기</a></div></div>'''
-    if b.get('quote'):
-        extra = f'''<figure class="quo"><blockquote>“{esc(b['quote'])}”</blockquote><figcaption>{esc(b['quote_by'])} · <a href="{esc(b['quote_url'])}" target="_blank" rel="noopener">{esc(b['quote_src'])} ↗</a></figcaption></figure>'''
+        extra = f'''<div class="ain" id="ai"><h2>AI지식 노트</h2><p>{esc(ai['intro'])}</p>
+ <figure class="quo"><blockquote>“{esc(ai['quote'])}”</blockquote><figcaption>{esc(ai['quote_by'])} · <a href="{esc(ai['quote_url'])}" target="_blank" rel="noopener">{esc(ai['quote_src'])} ↗</a></figcaption></figure></div>'''
     if name == '강의 및 세미나':
         extra = f'''<div class="notice"><div><b>강의 신청</b><span>모집 중인 강의는 신청 화면에서 고르실 수 있습니다. 소모임 강의 요청도 받습니다.</span></div>
  <div class="btns"><a class="btn gold" href="{esc(W)}?type=lecture">강의 신청하기</a><a class="btn line2" href="{esc(W)}?type=order">교재 구입하기</a></div></div>
@@ -446,7 +445,7 @@ for i, p in enumerate(posts):
 
 # 404, 검색엔진용
 open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(page('페이지를 찾을 수 없습니다', '<section class="phead"><div class="in"><h1>페이지를 찾을 수 없습니다</h1><p>주소가 바뀌었거나 지워진 글입니다. <a href="/">첫 화면으로</a></p></div></section>', '', 0))
-urls = ['/'] + [b['path'] for n, b in S['boards'].items() if by_board.get(n)] + ['/archive', '/tax_calculator', '/tax_information_assistant', '/seonyujae', '/buy_a_book', '/receiving_tax_advice'] + ['/article/' + p['slug'] for p in posts]
+urls = ['/'] + [b['path'] for n, b in S['boards'].items() if by_board.get(n) and '#' not in b['path']] + ['/archive', '/tax_calculator', '/tax_information_assistant', '/seonyujae', '/buy_a_book', '/receiving_tax_advice'] + ['/article/' + p['slug'] for p in posts]
 open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{S["base_url"]}{u}</loc></url>' for u in urls) + '</urlset>')
 open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\nSitemap: {S["base_url"]}/sitemap.xml\n')
 open(os.path.join(OUT, 'CNAME'), 'w').write('syjpns.com\n')

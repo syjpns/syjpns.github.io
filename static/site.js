@@ -27,7 +27,7 @@
     if (m) { if (m[1] === 'on') localStorage.setItem(k, '1'); else localStorage.removeItem(k); history.replaceState(null, '', location.pathname + location.hash); }
     if (localStorage.getItem(k) === '1') {
       document.querySelectorAll('.spc').forEach(function (a) { if (a.getAttribute('href')) a.hidden = false; });
-      document.querySelectorAll('.adm').forEach(function (a) { a.hidden = false; });   // 바닥글 「관리자」
+      document.querySelectorAll('.adm').forEach(function (a) { a.hidden = false; });   // 세무사님 브라우저에서만 보이는 칸
     }
   } catch (e) {}
 })();

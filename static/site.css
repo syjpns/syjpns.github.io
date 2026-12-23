@@ -95,6 +95,7 @@ nav{margin-left:auto}
 .cb time{margin-top:auto;padding-top:6px;font-size:12.5px;color:#98a2b3}
 .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+@media(min-width:761px){.tools{flex-wrap:nowrap;align-items:flex-start}.tools .chips{flex:1}.tools .q{flex:none}}
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;font-family:inherit}
 .chip span{color:#98a2b3;font-size:12px}
 .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}.chip.on span{color:#c9d3e6}
@@ -244,7 +245,7 @@ main>.sec:last-child{padding-bottom:50px}
 /* 첫 화면 「부자의 생각지도」 공장(2026.12.22.) */
 .fx{--b:#0b1220;--f:#fff;--m:#c3cde0;--far:#1c2d50;--gr:#2a4070;--ob:#f3ead3;--ob2:#7fa6dd;--ac:#e2b84f;--dk:#0f1a30;background:var(--b);color:var(--f);padding:14px 0 44px}
 .fx *{box-sizing:border-box;min-width:0}
-.home .in,.fx-w{max-width:1360px}.home .hd .r1 .spc{position:static;transform:none;margin-left:auto}.home .hd .r1 .spc+.spc{margin-left:0}.fx-w{margin:auto;padding:0 clamp(18px,4vw,40px)}
+.home .in,.fx-w{max-width:1360px}.hd .r1 .spc{position:static;transform:none;margin-left:auto}.hd .r1 .spc+.spc{margin-left:0}.fx-w{margin:auto;padding:0 clamp(18px,4vw,40px)}
 @media(min-width:961px){.home .hero .in,.fx-top{display:grid;grid-template-columns:clamp(300px,26.5vw,360px) minmax(0,1fr);gap:56px;align-items:center}.home .hero .in{padding-top:36px;padding-bottom:30px}.home .yt.wide{width:100%}}
 /* 위 줄: 왼쪽 글은 「선유재」 줄, 오른쪽 공장은 영상 줄에 맞춘다(열 너비를 첫 영상 칸과 함께 쓴다) */
 .fx h2{font-size:clamp(30px,4vw,46px);line-height:1.15;margin:0}

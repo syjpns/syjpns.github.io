@@ -76,7 +76,7 @@ const map=`<path d="M-36-50l24 8 24-8 24 8v46l-24-8-24 8-24-8z" fill="var(--ob)"
 const done=`<path d="M-26-58h46a6 6 0 0 1 6 6V0h-46a6 6 0 0 1-6-6z" fill="var(--ob2)"/><path d="M-20-12h46V0h-46a6 6 0 0 1 0-12z" fill="var(--ob)"/><path d="M2-50l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="var(--ac)"/>`;
 const play=`<rect x="-40" y="-56" width="80" height="50" rx="9" fill="var(--ob)"/><path d="M-9-44l22 13-22 13z" fill="#e0402f"/><path d="M-20 0h40" stroke="var(--ob)" stroke-width="6" stroke-linecap="round"/>`;
 const wide=matchMedia("(min-width:761px)"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let X,gs,ws,tk,step=0,timer,mv=0;
+let X,gs,ws,tk,step=0,rest=true,mv=0;
 const draw=()=>{const W=wide.matches?1280:800,s=wide.matches?1.6:1.4,k=W/1280;X=[0,1,2,3].map(i=>W*(i+.5)/4);
  const wh=wide.matches?12:7;
  /* 물결 지붕: 단계마다 지붕 하나, 공이 온 단계의 창문에 불이 켜진다 */
@@ -87,13 +87,15 @@ const draw=()=>{const W=wide.matches?1280:800,s=wide.matches?1.6:1.4,k=W/1280;X=
 const st=[...q(".fx-st").children];
 const move=to=>{const id=++mv,from=to===X[0]?to:+tk.getAttribute("cx");if(calm||from===to)return tk.setAttribute("cx",to);const t0=performance.now();
  const f=t=>{if(id!==mv)return;const k=Math.min(1,(t-t0)/800),e=k<.5?2*k*k:1-((2-2*k)**2)/2;tk.setAttribute("cx",from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-const show=()=>{[st,gs].forEach(a=>a.forEach((e,i)=>{e.classList.toggle("on",calm||i<=step);e.classList.toggle("now",calm||i===step)}));ws.forEach(e=>e.classList.toggle("on",calm||+e.dataset.s===step));move(X[step])};
-const run=v=>{clearInterval(timer);R.classList.toggle("still",!v);if(v)timer=setInterval(()=>{step=(step+1)%4;show()},2400)};
+/* 쉬는 동안(rest)에는 네 그림이 모두 또렷하게 멈춰 있다 */
+const show=()=>{[st,gs].forEach((a,k)=>a.forEach((e,i)=>{e.classList.toggle("on",calm||rest||i<=step);e.classList.toggle("now",calm||(rest?!k:i===step))}));ws.forEach(e=>e.classList.toggle("on",calm||!rest&&+e.dataset.s===step));move(X[step])};
 draw();show();wide.addEventListener("change",()=>{mv++;draw();show()});
-/* 단계를 가리키면 그 단계에서 멈추고, 떠나면 다시 움직인다(누르면 그 화면으로 간다 — 주소는 build.py FX) */
-st.forEach((a,i)=>{["mouseenter","focus"].forEach(v=>a.addEventListener(v,()=>{run(false);step=i;show()}));["mouseleave","blur"].forEach(v=>a.addEventListener(v,()=>run(!calm)))});
-/* 화면에 보일 때만 움직인다 */
-new IntersectionObserver(e=>run(!calm&&e[e.length-1].isIntersecting)).observe(q('.fx-big'));
+/* 영상 끝 해돋이(50초~)에 맞춰 3초마다 한 단계씩, 해가 가장 높을 때 「나눈다」에 닿는다. 그 밖에는 멈춰 있다(산만하지 않게, 2026.12.23. 세무사님 지시) */
+const v=document.querySelector('.hero video[src*="today_seed"]');let cur=-1,hov=false;
+const sync=()=>{const t=v?v.currentTime:0,n=!calm&&t>=50&&t<62.8?Math.min(3,Math.floor((t-50)/3)):-1;R.classList.toggle("still",hov||n<0||v.paused);if(hov||n===cur)return;cur=n;rest=n<0;step=Math.max(0,n);show()};
+R.classList.add("still");if(v)["timeupdate","play","pause"].forEach(e=>v.addEventListener(e,sync));
+/* 단계를 가리키면 그 단계를 보여 주고, 떠나면 영상에 맞춘 자리로 돌아간다(누르면 그 화면으로 간다 — 주소는 build.py FX) */
+st.forEach((a,i)=>{["mouseenter","focus"].forEach(e=>a.addEventListener(e,()=>{hov=true;rest=false;step=i;show();R.classList.add("still")}));["mouseleave","blur"].forEach(e=>a.addEventListener(e,()=>{hov=false;cur=-2;sync()}))});
 })();
 
 // 유튜브 TV 칸: 누르면 새 창 대신 그 자리에서 재생한다(누르기 전에는 유튜브를 부르지 않는다, 2026.12.22.)

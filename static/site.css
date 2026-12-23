@@ -301,3 +301,8 @@ main>.sec:last-child{padding-bottom:50px}
 @media(max-width:640px){.bar .nav{gap:0}.bar .m{padding:6px 5px;font-size:13px}}
 /* 박남석세무사 칸 아래 메뉴가 세 개 이하면 한 줄에 하나씩(2026.12.23. Archive 자료를 숨긴 뒤 빈자리가 생기지 않게) */
 .fx .fx-go+.fx-mn:not(:has(a:nth-child(4))){grid-template-columns:minmax(0,1fr)}
+/* 첫 화면 바탕: 밝은 남색 → 영상 끝에서 해가 뜰 때 아침 하늘(.day, 시간은 site.js). 2026.12.23. 세무사님 지시 */
+.home .hero{background:linear-gradient(180deg,#0b122000 82%,#0b1220 100%),radial-gradient(ellipse at 68% 48%,#5b8fd0 0%,#2c5590 38%,#1d3a68 78%)}
+.hero .day{position:absolute;inset:0;opacity:0;transition:opacity .4s linear;pointer-events:none;background:radial-gradient(ellipse 38% 95% at 67% 30%,#ffc469 0%,#f39a55 45%,#f39a5500 100%),linear-gradient(180deg,#2a5f9e 0%,#3a6ca6 60%,#4d6296 82%,#a8705c 100%)}
+.hero .stars{transition:opacity .4s linear}.hero p{color:#f1f5fa}
+@media(max-width:960px){.hero .day{background:radial-gradient(ellipse 95% 30% at 50% 76%,#ffc469 0%,#f39a55 45%,#f39a5500 100%),linear-gradient(180deg,#2a5f9e 0%,#3a6ca6 60%,#4d6296 82%,#a8705c 100%)}}

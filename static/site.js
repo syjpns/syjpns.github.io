@@ -114,3 +114,14 @@ new IntersectionObserver(e=>run(!calm&&e[e.length-1].isIntersecting)).observe(q(
     box.querySelectorAll('a[data-yt]').forEach(function (x) { x.className = 'tv-s'; x.hidden = x === a; });
   });
 })();
+
+// 첫 화면 해돋이(2026.12.23. 세무사님 지시): 영상 끝(50~59초)에서 참나무 뒤로 해가 뜨는 만큼 바탕도 밝아지고, 61~63초에 영상과 함께 어두워진다.
+// 시간은 today_seed.mp4 기준 — 영상을 바꾸면 숫자도 고친다(다른 영상이면 밝아지지 않는다).
+(function () {
+  var v = document.querySelector('.hero video[src*="today_seed"]'), d = document.querySelector('.hero .day'), s = document.querySelector('.hero .stars');
+  if (!v || !d || !s) return;
+  v.addEventListener('timeupdate', function () {
+    var t = v.currentTime, x = Math.max(0, Math.min(1, (t - 50) / 9, (63 - t) / 2)), o = x * x * (3 - 2 * x);
+    d.style.opacity = o; s.style.opacity = 1 - o;
+  });
+})();

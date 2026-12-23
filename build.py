@@ -198,7 +198,7 @@ def pagehead(title, eng, intro):
 
 
 def listing(items, d, filt=True):
-    if not items: return '<div class="soon"><b>첫 글을 준비하고 있습니다.</b><span>차례로 채워 가겠습니다.</span></div>'  # 글이 없는 게시판
+    if not items: return '<div class="soon"><b>첫 자료를 준비하고 있습니다.</b><span>차례로 채워 가겠습니다.</span></div>'  # 글이 없는 게시판
     cats = []
     for p in items:
         if p['category'] and p['category'] not in cats: cats.append(p['category'])
@@ -326,11 +326,16 @@ for name, b in S['boards'].items():
         ai = S['boards']['AI지식 노트']
         extra = f'''<div class="notice"><div><b>AI지식 노트</b><span>{esc(ai['intro'])}</span></div>
  <div class="btns"><a class="btn line2" href="{rel(ai['path'], d)}">AI지식 노트 보기</a></div></div>'''
+    tail = ''
+    if b.get('quote'):
+        extra = f'''<figure class="quo"><blockquote>“{esc(b['quote'])}”</blockquote><figcaption>{esc(b['quote_by'])} · <a href="{esc(b['quote_url'])}" target="_blank" rel="noopener">{esc(b['quote_src'])} ↗</a></figcaption></figure>'''
+    if b.get('share'):
+        tail = f'''<div class="notice shr"><div><b>{esc(b['share'])}</b><span>{esc(b['share_text'])}</span></div></div>'''
     if name == '강의 및 세미나':
         extra = f'''<div class="notice"><div><b>강의 신청</b><span>모집 중인 강의는 신청 화면에서 고르실 수 있습니다. 소모임 강의 요청도 받습니다.</span></div>
  <div class="btns"><a class="btn gold" href="{esc(W)}?type=lecture">강의 신청하기</a><a class="btn line2" href="{esc(W)}?type=order">교재 구입하기</a></div></div>
  <ul class="perk"><li>♠ 선유재 홈페이지에서 교재 구입 시 20% 할인</li><li>☘ 교재 구입 시 저자의 강의 수강료 40,000원 할인</li></ul>'''
-    body = pagehead(name, b['eng'], b['intro']) + f'<section class="sec in">{extra}{listing(items, d)}</section>' + cta_band(d)
+    body = pagehead(name, b['eng'], b['intro']) + f'<section class="sec in">{extra}{listing(items, d)}{tail}</section>' + cta_band(d)
     write(b['path'], page(name, body, b['path'], d, b['intro'], b['path']))
 
 # Archive · 세금계산기

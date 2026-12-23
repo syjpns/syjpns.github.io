@@ -1,0 +1,621 @@
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>상속세신고 준비서류 | 박남석세무사 선유재</title><meta name="description" content="준비하신 서류에 체크하고 그림으로 저장하실 수 있습니다."><style>.syjimg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.syjimg a{display:inline-block;padding:11px 16px;border-radius:10px;border:1.5px solid #1d3560;color:#1d3560;background:#fff;font-weight:700;font-size:15px;text-decoration:none}.syjtop{margin:18px 0 12px;padding:12px 16px;border-left:4px solid #b5520f;background:#fdf3e8;color:#8f420c;font-weight:700;font-size:16px}.syjback{display:inline-block;margin-bottom:10px;color:#5d6b7c;font-size:14px;text-decoration:none}</style><script>
+/* 홈페이지에서는 브라우저 저장 기능을 쓴다(클로드 화면의 저장 기능 대신) */
+window.claude = {use: async () => ({save: async f => { const a = document.createElement("a"), u = URL.createObjectURL(f.data); a.href = u; a.download = f.filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); await new Promise(r => setTimeout(r, 400)); }})};
+</script>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: 사무소 서식지 한 장 — 양도세·증여세 준비서류 페이지와 같은 머리글·구분별 체크 목록·하단 안내 */
+:root{
+  --bg:#f5f7fa; --paper:#ffffff; --fg:#1b2430; --muted:#5d6b7c; --line:#dde3ea;
+  --accent:#0a62a8; --accent-soft:#e6f0f9; --done:#1f7a4d; --done-soft:#e5f4ec; --na:#8a94a3;
+  --warn:#b0552f; --kakao-bg:#fff7d6; --kakao-fg:#3b3200; --kakao-line:#f0d77a;
+  --f-display:"AppleMyungjo", "Batang", "바탕", serif;
+  --f-body:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10151c; --paper:#18202a; --fg:#e4e9ef; --muted:#9aa7b6; --line:#2a3542;
+  --accent:#5aa9e6; --accent-soft:#1c2c3d; --done:#5cc794; --done-soft:#183028; --na:#6c7787;
+  --warn:#e39470; --kakao-bg:#2e2a14; --kakao-fg:#f3e7b0; --kakao-line:#5a4f1e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10151c; --paper:#18202a; --fg:#e4e9ef; --muted:#9aa7b6; --line:#2a3542;
+  --accent:#5aa9e6; --accent-soft:#1c2c3d; --done:#5cc794; --done-soft:#183028; --na:#6c7787;
+  --warn:#e39470; --kakao-bg:#2e2a14; --kakao-fg:#f3e7b0; --kakao-line:#5a4f1e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:6px;border-bottom:2px solid var(--accent);padding-bottom:16px}
+.office{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.04em}
+h1{font-family:var(--f-display);font-size:clamp(24px,5vw,32px);font-weight:800;margin:0;line-height:1.3;text-wrap:balance}
+.lead{margin:0;color:var(--muted);font-size:14px}
+.lead b{color:var(--fg)}
+.condole{margin:0;font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--muted)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.meta label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600;min-width:0}
+.meta input{font:inherit;font-size:15px;color:var(--fg);background:transparent;border:0;border-bottom:1px solid var(--line);padding:4px 0;min-width:0;width:100%}
+.progress{display:flex;flex-direction:column;gap:8px}
+.progress-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.progress strong{font-size:18px;font-variant-numeric:tabular-nums}
+.progress span{color:var(--muted);font-size:13px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--done);transition:width .25s}
+#list{display:flex;flex-direction:column;gap:16px}
+section.group{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.group h2{margin:0;font-size:15px;font-weight:700;padding:12px 16px;background:var(--accent-soft);color:var(--accent);
+  display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.group h2 small{font-weight:500;font-size:12px;color:var(--muted)}
+.na-toggle{font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);
+  background:var(--paper);color:var(--muted);cursor:pointer}
+.na-toggle[aria-pressed="true"]{background:var(--na);color:#fff;border-color:var(--na)}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+.item{display:grid;grid-template-columns:22px 1fr;gap:11px;padding:12px 16px;cursor:pointer;align-items:start}
+.item input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--done);cursor:pointer}
+.txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.name{font-weight:500}
+.name b{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600;margin-right:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.tag.cond{color:var(--accent);border-color:var(--accent)}
+.note{font-size:12.5px;color:var(--muted)}
+.ofc{color:var(--accent);font-weight:600;font-size:13.5px;white-space:nowrap}
+li.row{display:flex;align-items:stretch}
+li.row .item{flex:1;min-width:0}
+li.checked{background:var(--done-soft)}
+.qty{display:flex;align-items:center;align-self:flex-start;gap:4px;padding:8px 16px 0 0;font-size:13px;color:var(--muted);white-space:nowrap}
+.qty input{width:46px;font:inherit;font-size:15px;text-align:right;border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--paper);color:var(--fg)}
+.qty input:disabled{opacity:.5}
+.etc-row{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line)}
+.etc-row:first-child{border-top:0}
+.etc-row b{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600;min-width:22px}
+.etc-row .etc-name{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--fg);background:transparent;border:0;border-bottom:1px solid var(--line);padding:4px 0}
+.etc-row .qty{padding:0}
+.etc-add{font:inherit;font-size:13px;font-weight:600;margin:4px 16px 12px;padding:6px 12px;border-radius:8px;border:1px dashed var(--line);background:var(--paper);color:var(--accent);cursor:pointer}
+li.byoffice .item{cursor:default}
+li.checked .name{color:var(--done)}
+section.is-na li{opacity:.45}
+section.is-na .item{cursor:default}
+.joint{margin:12px 16px;padding:8px 12px;border-radius:8px;background:var(--accent-soft);font-size:13px;color:var(--fg)}
+.memo{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:12px;color:var(--muted);font-weight:600}
+.memo textarea{font:inherit;font-size:15px;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:88px;resize:vertical}
+.guide{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 16px;font-size:14px}
+.guide summary{cursor:pointer;font-weight:700;color:var(--accent);padding:12px 0}
+.guide ol{margin:0 0 14px;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--fg)}
+.guide li{border:0}
+.guide b{font-weight:700}
+.footnote{font-size:13.5px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin:0}
+.actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.reset{font:inherit;font-size:13px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer}
+.reset.confirm{border-color:var(--warn);color:var(--warn)}
+.dl{font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.dl:disabled{opacity:.6;cursor:default}
+.dl-msg{font-size:12.5px;color:var(--muted);min-height:1em}
+.kakao{background:var(--kakao-bg);color:var(--kakao-fg);border:1px solid var(--kakao-line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55}
+.kakao b{font-weight:700}
+.pv{position:fixed;inset:0;background:rgba(10,15,22,.82);display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:50;overflow:auto}
+.pv p{margin:0;color:#fff;font-size:15px;font-weight:600;text-align:center}
+.pv img{width:100%;max-width:600px;height:auto;border-radius:8px;background:#fff;-webkit-touch-callout:default}
+.pv button{font:inherit;font-size:15px;font-weight:600;padding:10px 22px;border-radius:8px;border:0;background:#fff;color:#1b2430;cursor:pointer}
+footer{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+footer .tel{font-weight:700;color:var(--fg);user-select:all}
+@media (max-width:600px){.meta{grid-template-columns:1fr 1fr}}
+@media (max-width:380px){.meta{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+/* A4 인쇄: 화면용 버튼은 숨기고, 밝은 색으로, 구분 제목이 쪽 끝에 홀로 남지 않게 */
+@page{size:A4;margin:12mm}
+@media print{
+  :root:root:not(#print){--bg:#ffffff;--paper:#ffffff;--fg:#1b2430;--muted:#5d6b7c;--line:#cfd6de;
+    --accent:#0a62a8;--accent-soft:#e6f0f9;--done:#1f7a4d;--done-soft:#e5f4ec;--na:#8a94a3;color-scheme:light}
+  body{background:#fff;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;gap:12px}
+  .kakao,.pv,.actions,.dl-msg,.etc-add,.na-toggle{display:none!important}
+  .bar{display:none}
+  .meta,.memo,.guide,.footnote,.group h2{border-radius:6px}
+  section.group{overflow:visible}
+  .group h2{padding:8px 14px;break-after:avoid;page-break-after:avoid}
+  .item{padding:7px 14px}
+  .qty{padding-top:4px}
+  .etc-row{padding:6px 14px}
+  li,.etc-row,.joint,.meta,.memo,.footnote,footer,header{break-inside:avoid;page-break-inside:avoid}
+  .guide ol li{break-inside:avoid;page-break-inside:avoid}
+  input::placeholder,textarea::placeholder{color:transparent}
+  input[type="date"]::-webkit-calendar-picker-indicator{display:none}
+  .memo textarea{resize:none;min-height:70px}
+  footer{padding-top:10px}
+}
+</style>
+
+<div class="wrap">
+  <a class="syjback" href="/tax_information_assistant/">← 부동산 세금 도우미</a>
+  <header>
+    <div class="office">박남석세무사사무소 · No.1 TaxSaver Plan</div>
+    <h1 id="title">상속세신고 준비서류 체크리스트</h1>
+    <p class="condole">삼가 고인의 명복을 빕니다.</p>
+    <p class="lead">상속세 신고에 필요한 서류를 안내해 드립니다. 준비하신 서류에 체크해 주세요. 서류는 <b>주민등록번호가 모두 나오게</b> 발급해 주시기 바랍니다. 작성을 마치면 아래 ‘작성 내용 다운로드’로 이미지를 저장해 사무소로 보내 주실 수 있습니다. 체크한 내용은 이 기기의 브라우저에만 저장되며 홈페이지로 전송되지 않습니다.</p>
+    <div class="syjimg"><a href="inherit.png" download="상속세신고 준비서류.png">목록 그림 저장</a></div>
+  </header>
+
+  <div class="kakao" id="kakao" hidden><b>카카오톡에서 여셨나요?</b> <b>‘작성 내용 다운로드’</b> 후 이미지를 <b>길게 눌러 저장</b>하실 수 있습니다.</div>
+
+  <div class="meta">
+    <label for="decedent">피상속인<input id="decedent" enterkeyhint="next" placeholder="작고하신 분 성함"></label>
+    <label for="heir">대표상속인<input id="heir" enterkeyhint="next" placeholder="성함"></label>
+    <label for="phone">연락처 (숫자만 입력)<input id="phone" enterkeyhint="next" type="tel" inputmode="tel" maxlength="13" autocomplete="tel" placeholder="01000000000"></label>
+    <label for="submit">제출일<input id="submit" type="date" aria-label="제출일"></label>
+  </div>
+
+  <div class="progress">
+    <div class="progress-row"><strong id="count">0 / 0</strong><span>‘해당 없음’으로 표시한 구분은 계산에서 빠집니다</span></div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+
+  <p class="syjtop">해당하는 항목만 준비해 주세요.</p>
+  <div id="list"></div>
+
+  <label class="memo" for="memo">전달 사항 (분실 서류, 문의 내용 등)
+    <textarea id="memo" placeholder="예) 안심상속서비스 접수증은 다음 주에 전달 예정"></textarea>
+  </label>
+
+  <details class="guide" id="guide">
+    <summary>상속인이 알아야 할 유의사항</summary>
+    <ol>
+      <li><b>사망진단서</b>를 의사로부터 받아야 합니다. 고인이 사업자였다면 사업자등록 정정신청을 하고, 건강보험·신용카드·인터넷 등은 해지 신청합니다.</li>
+      <li><b>사망신고는 작고 후 1개월 내</b>에 주민센터 또는 구청에 합니다. 이때 안심상속서비스(상속재산 일괄조회)를 함께 신청합니다. 사망신고 뒤에는 은행 통장 인출이 어려우니 신고 전에 해당 은행에 먼저 문의해 주세요.</li>
+      <li><b>작고일로부터 3개월 이내</b>: 상속재산 조회 및 채무 확인, 상속포기 또는 한정승인 심판청구, 자동차 소유권 이전등록, 국민연금(유족연금·반환일시금·사망일시금 등) 청구</li>
+      <li><b>작고일로부터 6개월 이내</b>: 상속세 자진신고·납부, 상속재산 평가, 취득세·등록면허세 신고·납부, 고인의 소득세 신고</li>
+      <li>상속인 각자가 받을 재산은 원칙적으로 분할협의로 정합니다. 배우자가 있으면 작고일로부터 6개월 이내에 부동산 상속등기를 마치고 금융자산도 협의대로 나눠야 하며, 하지 않으면 배우자공제 등에서 불이익이 있을 수 있습니다.</li>
+      <li>분할협의대로 상속등기 등을 마친 뒤 신고기한이 지나 상속인끼리 재산(금융자산 포함)을 다시 나누면 증여세 과세대상이 될 수 있습니다.</li>
+      <li>상속세 결정기한 이내에 상속받은 부동산을 처분하거나 감정가액(금융기관 대출용 포함), 경매·공매, 수용가액이 생기면 상속세 신고가액이 바뀔 수 있습니다.</li>
+    </ol>
+  </details>
+  <script>(function(){var g=document.getElementById("guide");if(!g)return;var w=false;addEventListener("beforeprint",function(){w=g.open;g.open=true});addEventListener("afterprint",function(){g.open=w});})();</script>
+
+  <div class="actions">
+    <span class="note">준비가 끝나면 작성 내용을 다운로드해 서류와 함께 사무소로 보내 주세요.</span>
+    <div class="btns">
+      <button class="dl" id="download" type="button" hidden>작성 내용 다운로드</button>
+      <button class="reset" id="reset" type="button">체크 모두 지우기</button>
+    </div>
+  </div>
+  <div class="dl-msg" id="dlmsg" aria-live="polite"></div>
+
+  <div class="pv" id="pv" hidden role="dialog" aria-label="작성 내용 이미지">
+    <p>이미지를 한 장씩 길게 눌러 ‘이미지 저장’을 선택해 주세요.</p>
+    <img id="pvimg" alt="상속세 준비서류 작성 내용">
+    <button type="button" id="pvclose">닫기</button>
+  </div>
+
+  <footer>
+    <div>풍요로운 삶의 동반자 박남석세무사사무소</div>
+    <div>전화 <span class="tel">02-567-0809</span> · 팩스 <span class="tel">02) 567-0816</span></div>
+  </footer>
+</div>
+
+<script>
+const OFFICE = "세무사 발급 가능";
+const basic = [
+  {t:"사망진단서", where:"병원"},
+  {t:"작고하신 분 기본증명서(상세) 1부", where:"주민센터 또는 정부24"},
+  {t:"작고하신 분 주민등록말소자등본 1부", where:"주민센터 또는 정부24"},
+  {t:"작고하신 분 기준 가족관계증명서 1부", where:"주민센터 또는 정부24"},
+  {t:"상속인별 주민등록등본 각 1부", where:"주민센터 또는 정부24"},
+  {t:"상속재산분할 협의서"}
+];
+const finance = [
+  {t:"안심상속서비스 신청 후 접수증을 세무사에게 전달", where:"사망신고 시 주민센터 또는 구청"},
+  {t:"예금·적금 잔액증명서(작고일 기준)", where:"해당 금융기관"},
+  {t:"부채 잔액증명서(작고일 기준)", where:"해당 금융기관"},
+  {t:"예금·적금 거래내역", note:"작고일로부터 10년치 거래내역 출력 (엑셀 파일로 받을 수 있는지 문의)", where:"해당 금융기관"}
+];
+const more = [
+  {t:"피상속인(작고하신 분)의 부동산 소유 현황"},
+  {t:"임대차계약서 사본", cond:"부동산을 임대한 경우"},
+  {t:"장례비 및 봉안시설 사용료 영수증", note:"500만원 미만인 경우는 생략"}
+];
+const check = [
+  {t:"작고일로부터 10년 이내 사전증여재산 내역"},
+  {t:"보험 내역", note:"보험가입약정서(보험증권) · 작고 후 해약했다면 해약환급금 지급내역 · 작고 후 승계(상속)했다면 승계약정서"},
+  {t:"주식, 채권(차용증 포함)"},
+  {t:"임차보증금 임대차계약서"},
+  {t:"퇴직금", note:"근무하던 회사에서 퇴직소득원천징수영수증 발급", where:"근무 회사"},
+  {t:"자동차등록증", note:"작고 후 매매했다면 매매계약서"},
+  {t:"분양권 및 조합원입주권"},
+  {t:"작고하신 분이 타인 부동산에 설정한 근저당·가등기 내역"},
+  {t:"골프·콘도 등 회원권 보유 및 2년 이내 양도 내역"},
+  {t:"건설기계, 선박, 서화, 골동품 등"},
+  {t:"작고 전 부동산 처분 내역"},
+  {t:"배우자의 부동산 취득·양도 내역"},
+  {t:"작고 전 채무부담 내역", note:"작고 전에 처분한 부동산의 매매대금, 채무부담액, 은행에서 출금한 금액은 그 자금의 사용처를 소명해야 합니다."},
+  {t:"작고일 전 2년 이내부터 결정기한까지 작성된 감정평가조서"},
+  {t:"재무제표, 부가가치세 및 종합소득세 신고서", cond:"작고하신 분이 사업자인 경우", note:"사업자등록 정정신고도 해야 합니다."},
+  {t:"카드대금, 세금, 공과금 미납 내역"},
+  {t:"그 외 상속재산 및 상속채무"}
+];
+
+const V = "inh";
+const DOC = { imgTag:"", title:"상속세신고 준비서류 체크리스트", groups:[
+  {id:"basic", h:"기본서류", items:basic, joint:"주민등록번호가 모두 나오게 발급해 주세요."},
+  {id:"finance", h:"금융재산 및 금융부채 내역", items:finance, joint:"금융기관 창구에 방문하시기 전에 필요한 서류를 먼저 문의해 주세요."},
+  {id:"more", h:"추가서류", items:more},
+  {id:"check", h:"기타 확인할 내용", items:check, extra:true, joint:"해당하는 항목만 준비해 주세요. 이 구분은 준비 완료 계산에 넣지 않고, 준비한 항목만 표시됩니다."}
+]};
+
+const KEY = "syj-sangsok-checklist-v1";
+let state = {};
+try{ state = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ state = {}; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function fmtPhone(v){
+  const d = v.replace(/\D/g, "").slice(0, 11);
+  if(d.startsWith("02")){
+    if(d.length <= 2) return d;
+    if(d.length <= 5) return d.slice(0,2) + "-" + d.slice(2);
+    if(d.length <= 9) return d.slice(0,2) + "-" + d.slice(2, d.length-4) + "-" + d.slice(-4);
+    return d.slice(0,2) + "-" + d.slice(2,6) + "-" + d.slice(6,10);
+  }
+  if(d.length <= 3) return d;
+  if(d.length <= 7) return d.slice(0,3) + "-" + d.slice(3);
+  if(d.length <= 10) return d.slice(0,3) + "-" + d.slice(3, d.length-4) + "-" + d.slice(-4);
+  return d.slice(0,3) + "-" + d.slice(3,7) + "-" + d.slice(7);
+}
+
+const list = document.getElementById("list");
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function render(){
+  let html = "";
+  DOC.groups.forEach((g, gi)=>{
+    const naKey = `${V}:na:${g.id}`;
+    const na = !!state[naKey];
+    html += `<section class="group${na?" is-na":""}"><h2><span>${esc(g.h)}</span>`;
+    if(g.id !== "basic" && !g.extra) html += `<button type="button" class="na-toggle" data-na="${naKey}" aria-pressed="${na}">${na?"해당 없음 ✓":"해당 없음"}</button>`;
+    html += `</h2>`;
+    if(g.joint) html += `<p class="joint">${esc(g.joint)}</p>`;
+    html += "<ul>";
+    g.items.forEach((it, ii)=>{
+      const n = ii + 1;
+      const id = `${V}-${g.id}-${n}`;
+      const checked = !!state[id];
+      const tags = [];
+      if(it.cond) tags.push(`<span class="tag cond">${esc(it.cond)}</span>`);
+      if(it.where) tags.push(`<span class="tag">발급: ${esc(it.where)}</span>`);
+      const box = it.office
+        ? `<li class="byoffice"><div class="item"><span aria-hidden="true"></span>`
+        : `<li class="row${checked?" checked":""}"><label class="item" for="${id}"><input type="checkbox" id="${id}" ${checked?"checked":""} ${na?"disabled":""}>`;
+      const qty = it.office ? "" : `<span class="qty"><input type="number" inputmode="numeric" min="0" max="99" data-q="${id}" value="${esc(state["q:"+id]||"")}" aria-label="${esc(it.t)} 매수" ${na?"disabled":""}>매</span>`;
+      html += box + `
+        <span class="txt"><span class="name">${g.items.length > 1 ? `<b>${n}.</b>` : ""}${esc(it.t)}${it.office?` <span class="ofc">(${OFFICE})</span>`:""}</span>
+        ${it.note?`<span class="note">${esc(it.note)}</span>`:""}
+        ${tags.length?`<span class="tags">${tags.join("")}</span>`:""}</span>${it.office?"</div>":"</label>"}${qty}</li>`;
+    });
+    html += "</ul></section>";
+  });
+  const rows = etcRows();
+  html += `<section class="group"><h2><span>기타 서류</span><small>목록에 없는 서류를 적어 주세요</small></h2><div id="etc">`;
+  rows.forEach((r,i)=>{
+    html += `<div class="etc-row"><b>${i+1}.</b><input class="etc-name" id="etc-t-${i}" data-etc="${i}" data-f="t" value="${esc(r.t||"")}" placeholder="서류명" aria-label="기타 서류 ${i+1} 서류명">
+      <span class="qty"><input type="number" inputmode="numeric" min="0" max="99" id="etc-q-${i}" data-etc="${i}" data-f="q" value="${esc(r.q||"")}" aria-label="기타 서류 ${i+1} 매수">매</span></div>`;
+  });
+  html += `</div><button type="button" class="etc-add" id="etcAdd">+ 줄 추가</button></section>`;
+  list.innerHTML = html;
+  updateCount();
+}
+
+function counts(){
+  let total = 0, done = 0;
+  DOC.groups.forEach(g=>{
+    const na = state[`${V}:na:${g.id}`];
+    g.items.forEach((it, ii)=>{ if(na || it.office || g.extra) return; total++; if(state[`${V}-${g.id}-${ii+1}`]) done++; });
+  });
+  return {total, done};
+}
+function updateCount(){
+  const {total, done} = counts();
+  document.getElementById("count").textContent = `${done} / ${total} 준비 완료`;
+  document.getElementById("bar").style.width = total ? (done/total*100)+"%" : "0%";
+}
+function etcRows(){
+  const r = Array.isArray(state[`${V}:etc`]) ? state[`${V}:etc`] : [];
+  const out = r.slice();
+  while(out.length < 3) out.push({t:"", q:""});
+  return out;
+}
+
+list.addEventListener("change", e=>{
+  const cb = e.target.closest('input[type="checkbox"]'); if(!cb) return;
+  state[cb.id] = cb.checked; if(!cb.checked) delete state[cb.id];
+  cb.closest("li").classList.toggle("checked", cb.checked);
+  save(); updateCount();
+});
+list.addEventListener("input", e=>{
+  const q = e.target.closest("input[data-q]");
+  if(q){
+    const v = q.value.replace(/\D/g,"").slice(0,2); if(v !== q.value) q.value = v;
+    const id = q.dataset.q;
+    if(v){ state["q:"+id] = v; } else delete state["q:"+id];
+    if(v && !state[id]){ state[id] = true; const cb = document.getElementById(id); if(cb){ cb.checked = true; cb.closest("li").classList.add("checked"); } updateCount(); }
+    save(); return;
+  }
+  const t = e.target.closest("input[data-etc]");
+  if(t){
+    const rows = etcRows(); const i = +t.dataset.etc;
+    let v = t.value; if(t.dataset.f === "q"){ v = v.replace(/\D/g,"").slice(0,2); if(v !== t.value) t.value = v; }
+    rows[i] = {...rows[i], [t.dataset.f]: v};
+    state[`${V}:etc`] = rows; save();
+  }
+});
+list.addEventListener("click", e=>{
+  if(e.target.closest("#etcAdd")){
+    const rows = etcRows(); rows.push({t:"", q:""}); state[`${V}:etc`] = rows; save(); render();
+    const inputs = list.querySelectorAll(".etc-name"); inputs[inputs.length-1]?.focus();
+    return;
+  }
+  const b = e.target.closest(".na-toggle"); if(!b) return;
+  const k = b.dataset.na; state[k] = !state[k]; if(!state[k]) delete state[k];
+  save(); render();
+});
+
+["decedent","heir","phone","submit","memo"].forEach(f=>{
+  const el = document.getElementById(f);
+  el.value = state["f:"+f] || "";
+  el.addEventListener("input", ()=>{
+    if(f === "phone"){ const v = fmtPhone(el.value); if(v !== el.value) el.value = v; }
+    state["f:"+f] = el.value; save();
+  });
+});
+
+/* 엔터키: 다음 입력칸으로 이동 (전달 사항 칸은 줄바꿈) */
+document.addEventListener("keydown", e=>{
+  if(e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
+  const el = e.target;
+  if(!(el instanceof HTMLInputElement) || el.type === "checkbox") return;
+  e.preventDefault();
+  const all = [...document.querySelectorAll('input:not([type=checkbox]):not(:disabled), textarea')].filter(x => x.offsetParent !== null);
+  const i = all.indexOf(el);
+  if(el.dataset.etc !== undefined && el.dataset.f === "q" && i === all.length - 2){
+    document.getElementById("etcAdd").click(); return;
+  }
+  const next = all[i+1];
+  if(next){ next.focus(); if(next.select && next.type !== "date") try{ next.select(); }catch(_){} } else el.blur();
+});
+
+const resetBtn = document.getElementById("reset");
+let armed = null;
+resetBtn.addEventListener("click", ()=>{
+  if(!armed){
+    resetBtn.textContent = "한 번 더 누르면 지워집니다"; resetBtn.classList.add("confirm");
+    armed = setTimeout(()=>{ armed=null; resetBtn.textContent="체크 모두 지우기"; resetBtn.classList.remove("confirm"); }, 3000);
+    return;
+  }
+  clearTimeout(armed); armed = null;
+  Object.keys(state).forEach(k=>{ if(k.startsWith(V) || k.startsWith("q:"+V)) delete state[k]; });
+  save(); render();
+  resetBtn.textContent = "지웠습니다"; resetBtn.classList.remove("confirm");
+  setTimeout(()=>resetBtn.textContent="체크 모두 지우기", 1500);
+});
+
+/* 작성 내용 다운로드: 체크 결과를 PNG 이미지로 그려 저장 */
+const FONT = '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif';
+function wrap(ctx, text, maxW){
+  const out = []; let line = "";
+  for(const ch of String(text)){
+    if(ch === "\n"){ out.push(line); line = ""; continue; }
+    const t = line + ch;
+    if(ctx.measureText(t).width > maxW && line){
+      const sp = line.lastIndexOf(" ");
+      if(sp > line.length*0.6){ out.push(line.slice(0,sp)); line = line.slice(sp+1) + ch; }
+      else { out.push(line); line = ch; }
+    } else line = t;
+  }
+  out.push(line); return out;
+}
+function paintReport(ctx, draw){
+  const W = 700, P = 32, C = {fg:"#1b2430", mu:"#5d6b7c", ln:"#dde3ea", ac:"#0a62a8", acs:"#e6f0f9", ok:"#1f7a4d", oks:"#e5f4ec", na:"#a3acb9"};
+  const decedent = state["f:decedent"] || "", heir = state["f:heir"] || "", phone = state["f:phone"] || "", memo = state["f:memo"] || "", submit = state["f:submit"] || "";
+  const d = new Date();
+  const date = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const {total, done} = counts();
+  let y = P;
+  const brk = [], grp = [];
+  const font = (w, s) => ctx.font = `${w} ${s}px ${FONT}`;
+  const fit = (str, maxW, w, size) => { let sz = size; font(w, sz); while(sz > 11 && ctx.measureText(str).width > maxW){ sz -= 0.5; font(w, sz); } return sz; };
+  const text = (s, x, yy, color, w, size, align) => { if(!draw) return; font(w,size); ctx.fillStyle = color; ctx.textAlign = align||"left"; ctx.fillText(s, x, yy); };
+  const rect = (x, yy, w, h, fill, stroke) => { if(!draw) return; if(fill){ ctx.fillStyle = fill; ctx.fillRect(x,yy,w,h); } if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.strokeRect(x+.5,yy+.5,w-1,h-1); } };
+  if(draw){ ctx.fillStyle = "#fff"; ctx.fillRect(0,0,W,ctx.canvas.height); ctx.textBaseline = "top"; }
+
+  text("박남석세무사사무소 · No.1 TaxSaver Plan", P, y, C.ac, 600, 15); y += 26;
+  const ttl = DOC.title;
+  const tsz = fit(ttl, W-2*P, 700, 27);
+  text(ttl, P, y + (27-tsz)*0.5, C.fg, 700, tsz); y += 40;
+  text(`작성일 ${date}   ·   준비 ${done} / ${total}`, P, y, C.mu, 400, 15); y += 30;
+  rect(P, y, W-2*P, 3, C.ac); y += 20;
+
+  rect(P, y, W-2*P, 66, "#f5f7fa", C.ln);
+  const colW = (W-2*P)/4;
+  [["피상속인", decedent], ["대표상속인", heir], ["연락처", phone], ["제출일", submit]].forEach(([lab, val], i)=>{
+    const x = P + 14 + colW*i;
+    if(i && draw){ ctx.fillStyle = C.ln; ctx.fillRect(P + colW*i, y+12, 1, 42); }
+    text(lab, x, y+11, C.mu, 600, 13);
+    font(700, 17); let vv = val || "-"; while(ctx.measureText(vv).width > colW-22 && vv.length > 1) vv = vv.slice(0,-1);
+    text(vv, x, y+32, C.fg, 700, 17);
+  });
+  y += 84;
+
+  const noW = 40, stW = 120, itemX = P + noW + 12, itemW = W - 2*P - noW - stW - 24;
+  DOC.groups.forEach((g, gi)=>{
+    const na = !!state[`${V}:na:${g.id}`];
+    grp.push(y - 7); brk.push(y - 7);
+    rect(P, y, W-2*P, 40, C.acs);
+    text(g.h + (na ? "  — 해당 없음" : ""), P+14, y+11, na ? C.na : C.ac, 700, 16);
+    y += 40;
+    g.items.forEach((it, ii)=>{
+      const n = ii + 1;
+      const key = `${V}-${g.id}-${n}`;
+      const ok = !na && !it.office && !!state[key];
+      const nm = it.t + (it.office ? ` (${OFFICE})` : "");
+      const nsz = fit(nm, itemW, 500, 17);
+      font(400, 14);
+      const sub = [];
+      if(it.cond) sub.push(...wrap(ctx, it.cond, itemW));
+      if(it.note) sub.push(...wrap(ctx, it.note, itemW));
+      if(it.where) sub.push(...wrap(ctx, `발급: ${it.where}`, itemW));
+      const h = 44 + sub.length*19 + (sub.length?3:0);
+      rect(P, y, W-2*P, h, ok ? C.oks : "#fff");
+      if(draw){ ctx.fillStyle = C.ln; ctx.fillRect(P, y+h-1, W-2*P, 1); }
+      const col = na ? C.na : (ok ? C.ok : C.fg);
+      if(g.items.length > 1) text(String(n), P+noW/2, y+12, na ? C.na : C.mu, 600, 15, "center");
+      let yy = y + 11;
+      text(nm, itemX, yy + (17-nsz)*0.6, col, 500, nsz); yy += 25;
+      if(sub.length){ yy += 1; sub.forEach(l => { text(l, itemX, yy, na ? C.na : C.mu, 400, 14); yy += 19; }); }
+      const q = state[`q:${key}`];
+      const mark = it.office ? "" : na ? "－" : (ok ? `✔ 준비${q ? `  ${q}매` : ""}` : (g.extra ? "－" : "☐ 미준비"));
+      if(mark) text(mark, W-P-14, y+12, (na || (g.extra && !ok)) ? C.na : (ok ? C.ok : "#b0552f"), 700, 15, "right");
+      y += h; brk.push(y);
+    });
+    y += 10;
+  });
+
+  const etc = etcRows().filter(r => (r.t||"").trim() || r.q);
+  if(etc.length){
+    grp.push(y - 7); brk.push(y - 7);
+    rect(P, y, W-2*P, 40, C.acs);
+    text("기타 서류", P+14, y+11, C.ac, 700, 16);
+    y += 40;
+    etc.forEach((r, i)=>{
+      const nm = (r.t||"").trim() || "-";
+      const nsz = fit(nm, itemW, 500, 17);
+      const h = 44;
+      rect(P, y, W-2*P, h, "#fff");
+      if(draw){ ctx.fillStyle = C.ln; ctx.fillRect(P, y+h-1, W-2*P, 1); }
+      text(String(i+1), P+noW/2, y+12, C.mu, 600, 15, "center");
+      text(nm, itemX, y + 11 + (17-nsz)*0.6, C.fg, 500, nsz);
+      if(r.q) text(`${r.q}매`, W-P-14, y+12, C.fg, 700, 15, "right");
+      y += h; brk.push(y);
+    });
+    y += 14;
+  }
+
+  grp.push(y); brk.push(y);
+  font(400, 15); const ml = wrap(ctx, memo || "-", W-2*P-36);
+  const mh = 48 + ml.length*23;
+  rect(P, y, W-2*P, mh, "#f5f7fa", C.ln);
+  text("전달 사항", P+18, y+14, C.mu, 600, 14);
+  let my = y + 38; ml.forEach(l => { text(l, P+18, my, C.fg, 400, 15); my += 23; });
+  y += mh + 22;
+
+  rect(P, y, W-2*P, 1, C.ln); y += 14;
+  text("풍요로운 삶의 동반자 박남석세무사사무소", P, y, C.mu, 400, 14); y += 22;
+  text("전화 02-567-0809   ·   팩스 02) 567-0816", P, y, C.fg, 600, 14); y += 22;
+  return {W, H: y + P - 10, date, decedent, brk, grp, title: ttl};
+}
+/* A4 비율 쪽으로 나눠 저장 */
+async function buildImages(){
+  try{ await document.fonts.ready; }catch(e){}
+  const S = 1800 / 700;
+  const probe = document.createElement("canvas").getContext("2d");
+  const m = paintReport(probe, false);
+  const full = document.createElement("canvas");
+  full.width = Math.round(m.W*S); full.height = Math.round(m.H*S);
+  const fctx = full.getContext("2d"); fctx.scale(S, S);
+  paintReport(fctx, true);
+
+  const HEAD = 46, FOOT = 34;
+  const plan = (PH)=>{
+    const cuts = []; let start = 0;
+    while(start < m.H - 1){
+      const room = PH - FOOT - (cuts.length ? HEAD : 0);
+      if(m.H - start <= room){ cuts.push([start, m.H]); break; }
+      const lim = start + room;
+      const g = m.grp.filter(b => b > start + 40 && b <= lim).pop();
+      const b = m.brk.filter(b => b > start + 40 && b <= lim).pop();
+      const end = (g && g >= lim - room*0.3) ? g : (b || lim);
+      cuts.push([start, end]); start = end;
+    }
+    return cuts;
+  };
+  let k = 1, cuts = plan(Math.round(m.W * 1.4142));
+  if(cuts.length > 2){
+    for(let t = 0.99; t >= 0.75; t -= 0.01){
+      const c2 = plan(Math.round(m.W / t * 1.4142));
+      if(c2.length <= 2){ k = t; cuts = c2; break; }
+    }
+  }
+  const PW = m.W / k, PH = Math.round(PW * 1.4142), OX = (PW - m.W) / 2;
+  const S2 = 1800 / PW;
+  const total = cuts.length, safe = (m.decedent||"고객").replace(/[\\/:*?"<>|]/g,"").trim() || "고객";
+  const files = [];
+  for(let i = 0; i < total; i++){
+    const [a, z] = cuts[i];
+    const cv = document.createElement("canvas");
+    cv.width = 1800; cv.height = Math.round(PH*S2);
+    const c = cv.getContext("2d"); c.scale(S2, S2);
+    c.fillStyle = "#fff"; c.fillRect(0, 0, PW, PH); c.textBaseline = "top";
+    let top = 0;
+    if(i){
+      c.font = `600 13px ${FONT}`; c.fillStyle = "#5d6b7c"; c.textAlign = "left";
+      c.fillText(`${m.title}${m.decedent ? " · 피상속인 " + m.decedent : ""}`, OX + 32, 18);
+      c.fillStyle = "#dde3ea"; c.fillRect(OX + 32, 40, m.W - 64, 1);
+      top = HEAD;
+    }
+    c.drawImage(full, 0, Math.round(a*S), full.width, Math.round((z-a)*S), OX, top, m.W, z - a);
+    c.font = `500 12px ${FONT}`; c.fillStyle = "#8a94a3"; c.textAlign = "right";
+    c.fillText(`${i+1} / ${total}`, OX + m.W - 32, PH - 24);
+    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+    files.push({filename:`상속세준비서류_${safe}_${m.date}${total > 1 ? `_${i+1}of${total}` : ""}.png`, data:blob});
+  }
+  return files;
+}
+
+const dlBtn = document.getElementById("download");
+const dlMsg = document.getElementById("dlmsg");
+let downloads = null;
+const IN_APP = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
+if(IN_APP){ document.getElementById("kakao").hidden = false; dlBtn.hidden = false; }
+(async ()=>{
+  try{ downloads = await window.claude?.use?.("downloads"); }catch(e){ downloads = null; }
+  if(downloads) dlBtn.hidden = false;
+})();
+const pv = document.getElementById("pv"), pvimg = document.getElementById("pvimg");
+document.getElementById("pvclose").addEventListener("click", ()=>{ pv.hidden = true; });
+function showPreview(files){
+  pv.querySelectorAll("img.extra").forEach(x => x.remove());
+  files.forEach((f, i)=>{
+    const fr = new FileReader();
+    fr.onload = ()=>{
+      let img = pvimg;
+      if(i){ img = document.createElement("img"); img.className = "extra"; img.alt = `작성 내용 ${i+1}쪽`; pv.insertBefore(img, document.getElementById("pvclose")); }
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(f.data);
+  });
+  pv.hidden = false; pv.scrollTop = 0;
+}
+dlBtn.addEventListener("click", async ()=>{
+  dlBtn.disabled = true; dlMsg.textContent = "";
+  try{
+    const files = await buildImages();
+    const n = files.length;
+    if(IN_APP || !downloads){ showPreview(files); dlMsg.textContent = `이미지 ${n}장을 각각 길게 눌러 저장한 뒤 사무소로 보내 주세요.`; return; }
+    let saved = 0;
+    try{
+      for(const f of files){ await downloads.save(f); saved++; }
+      dlMsg.textContent = `이미지 ${n}장으로 저장했습니다. 사진첩이나 다운로드 폴더의 이미지를 사무소로 보내 주세요.`;
+    }catch(err){
+      const c = err && err.code;
+      if(c === "declined") dlMsg.textContent = saved ? `${saved}장만 저장했습니다. 다시 누르면 처음부터 저장합니다.` : "저장을 취소하셨습니다.";
+      else if(c === "rate_limited") dlMsg.textContent = "잠시 후 다시 눌러 주세요.";
+      else { showPreview(files); dlMsg.textContent = `이미지 ${n}장을 각각 길게 눌러 저장한 뒤 사무소로 보내 주세요.`; }
+    }
+  }finally{ dlBtn.disabled = false; }
+});
+
+render();
+</script>
+
+<script>/* 카카오톡 등 앱 안에서는 내려받기가 막히므로 그림을 열어 길게 눌러 저장하게 한다 */if(IN_APP)document.querySelectorAll(".syjimg a").forEach(a=>a.removeAttribute("download"));</script>
+</body></html>

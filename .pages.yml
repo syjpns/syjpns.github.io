@@ -30,8 +30,8 @@ content:
         label: 게시판
         type: select
         options:
-          values: ["전문지식 노트", "배경지식 노트", "AI지식 노트", "강의 및 세미나"]
-        default: 전문지식 노트
+          values: ["세금지식 노트", "배경지식 노트", "AI지식 노트", "강의 및 세미나"]
+        default: 세금지식 노트
       - name: category
         label: 분류
         type: select

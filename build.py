@@ -5,7 +5,7 @@ import json, os, re, shutil, html as H, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 C = os.path.join(HERE, 'content')
 OUT = os.path.join(HERE, 'public')
-S = json.load(open(os.path.join(C, 'site.json'), encoding='utf-8'))
+S = json.loads(open(os.path.join(C, 'site.json'), encoding='utf-8').read().replace('전문지식 노트', '세금지식 노트'))  # 2026.12.23. 이름 바꿈(옛 이름이 남아 있어도 새 이름으로)
 W = S['intake']
 esc = lambda s: H.escape(str(s or ''), quote=True)
 # 화면 모양·동작 파일 판 번호: 파일이 바뀌면 번호가 바뀌어 방문자 브라우저가 새 파일을 받는다
@@ -31,7 +31,8 @@ def parse_post(path):
             meta[k.strip()] = v
     meta['slug'] = os.path.basename(path)[:-3]
     meta['body'] = body if re.search(r'<(p|div|table|h\d|img|ul|ol|br)\b', body) else md(body)
-    meta.setdefault('category', ''); meta.setdefault('board', '전문지식 노트')
+    meta.setdefault('category', ''); meta.setdefault('board', '세금지식 노트')
+    if meta['board'] == '전문지식 노트': meta['board'] = '세금지식 노트'  # 옛 이름으로 쓴 글도 받는다
     meta['date'] = str(meta.get('date') or '')[:10]
     if not meta.get('summary'):
         meta['summary'] = re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', meta['body']))).strip()[:140]
@@ -122,14 +123,16 @@ def nav_html(cur, d):
 
 
 def space_html(cur):
-    # 「선유재 SPACE」 단추: 첫 화면에만(2026.12.23. 세무사님 지시). 숨겨 두고 세무사님 브라우저에서만 보인다(site.js)
-    if cur != '/': return ''
+    # 「선유재 SPACE」 단추: SPC_AT 화면에만(2026.12.23. 세무사님 지시). 숨겨 두고 세무사님 브라우저에서만 보인다(site.js)
+    if cur not in SPC_AT: return ''
     return f'<a class="spc" id="spc" hidden href="{esc(S.get("space", ""))}" target="_blank" rel="noopener" aria-label="선유재 SPACE"><span class="spl">선유재 </span>SPACE ↗</a>'
 
 
+SPC_AT = ('/', '/knowledge_notes', '/background_notes')  # 세무사님 전용 단추 두 개를 두는 곳: 첫 화면 + 지식 노트(목록·글, 2026.12.23. 세무사님 지시)
+
 def office_html(cur):
-    # 「상담·신고 관리」 단추(2026.12.22., 예전 이름 「사무소 업무판」): 첫 화면에만. SPACE 단추처럼 숨겨 두고 세무사님 브라우저에서만 보인다(site.js)
-    if cur != '/' or not S.get('office'): return ''
+    # 「상담·신고 관리」 단추(2026.12.22., 예전 이름 「사무소 업무판」): SPC_AT 화면에만. SPACE 단추처럼 숨겨 두고 세무사님 브라우저에서만 보인다(site.js)
+    if cur not in SPC_AT or not S.get('office'): return ''
     return f'\n <a class="spc" hidden href="{esc(S["office"])}" target="_blank" rel="noopener" aria-label="상담·신고 관리"><span class="spl">상담·신고 </span>관리 ↗</a>'
 
 
@@ -253,7 +256,7 @@ else:
   <a class="ytl" href="https://youtube.com/shorts/{esc(yt)}" target="_blank" rel="noopener">유튜브에서 보기 ↗</a></div>'''
 
 # 첫 화면
-latest = by_board.get('전문지식 노트', [])[:6]
+latest = by_board.get('세금지식 노트', [])[:6]
 # AI지식 노트는 배경지식 노트 안의 노트다(2026.12.23. 세무사님 지시, 별도 페이지 없음 = 주소에 #ai): 배경지식 목록에 함께 나오고 「AI지식 노트」 단추로 거른다
 bg_all = sorted(by_board.get('배경지식 노트', []) + [dict(p, category='AI지식 노트') for p in by_board.get('AI지식 노트', [])], key=lambda p: p['date'], reverse=True)
 bg = bg_all[:6]
@@ -264,7 +267,7 @@ def tv_item(v, big):
             f'<span class="tv-t"><small>{esc(v["ep"])}</small>{esc(v["title"])}</span></a>')
 tv = ''.join(tv_item(v, i == 0) for i, v in enumerate(S.get('tv_videos', [])))
 # 공장 네 단계 = 안내판: 그림이나 글자를 누르면 그 화면으로 간다(단계, 낱말, 갈 곳 이름, 주소)
-FX = [('배운다', '지식', '전문지식 노트', rel('/knowledge_notes', 0)), ('생각한다', '지도', '배경지식 노트', rel('/background_notes', 0)),
+FX = [('배운다', '지식', '세금지식 노트', rel('/knowledge_notes', 0)), ('생각한다', '지도', '배경지식 노트', rel('/background_notes', 0)),
       ('실행한다', '변화', '세금 상담 접수', rel('/receiving_tax_advice', 0)), ('나눈다', '풍요', '유튜브 TV', YT_CH)]
 fx_st = ''.join(f'<a href="{esc(h)}"{ext(h)} title="{c}" aria-label="{a} · {b} — {c}"><b>{a}</b><small>{b}</small></a>' for a, b, c, h in FX)
 home = f'''
@@ -287,7 +290,7 @@ home = f'''
  </div>
 </div>
 </section>
-<section class="sec in"><div class="sh"><h2>전문지식 노트</h2><a href="{rel('/knowledge_notes', 0)}">전체 보기 →</a></div>
+<section class="sec in"><div class="sh"><h2>세금지식 노트</h2><a href="{rel('/knowledge_notes', 0)}">전체 보기 →</a></div>
  <div class="cards">{''.join(card(p, 0) for p in latest)}</div></section>
 <section class="sec in hflow"><div class="sh"><h2>접수부터 상담 · 신고까지</h2><a class="adm" hidden href="{rel('/screens', 0)}">홈페이지 · 접수 화면 한눈에 →</a></div>
  <div class="doors">

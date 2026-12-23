@@ -24,7 +24,8 @@
     {"label": "선유재", "href": "/seonyujae"},
     {"label": "선유재 지식노트", "sub": [
       {"label": "전문지식 노트", "href": "/knowledge_notes"},
-      {"label": "배경지식 노트", "href": "/background_notes"}]},
+      {"label": "배경지식 노트", "href": "/background_notes"},
+      {"label": "AI지식 노트", "href": "/ai_notes"}]},
     {"label": "선유재 Archive", "sub": [
       {"label": "Archive 자료", "href": "/archive"},
       {"label": "예규·판례 대시보드", "href": "https://claude.ai/artifact/E986GbyFD59aGbu3fLsNoe"},
@@ -39,6 +40,8 @@
       "intro": "세금과 관련된 최근의 이슈, 양도세·취득세·상속세·증여세·종부세 등 부동산 관련 세금, 부가가치세·소득세·법인세 등 사업 관련 세금에 대한 정보·지식·생각·경험·실무사례를 제공합니다."},
     "배경지식 노트": {"path": "/background_notes", "eng": "Background Insights",
       "intro": "지식부자, 재정적 부자가 되는 데 도움이 될 수 있는 자기계발·사업·인문학·철학·역사·예술과 관련된 책, 글, 동영상 등의 재료를 제공합니다. 지적 풍요로움과 경제적 자유를 성취하기 위해 전문지식과 배경지식을 통합하고 융합할 재료와 insights를 모색합니다."},
+    "AI지식 노트": {"path": "/ai_notes", "eng": "AI Insights",
+      "intro": "AI를 배우고 일에 활용하면서 얻은 지식·경험·생각을 나눕니다."},
     "강의 및 세미나": {"path": "/lectures_and_seminars", "eng": "Courses & Seminars",
       "intro": "세법의 내용을 단순한 이론이 아니라 예규 및 판례, 강사의 실무 경험과 사례를 융합하여 학습함으로써 부동산 세금에 대한 절세감각을 익히도록 강의 및 세미나를 설계합니다."}
   },

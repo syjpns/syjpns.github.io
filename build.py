@@ -256,7 +256,9 @@ else:
 
 # 첫 화면
 latest = by_board.get('전문지식 노트', [])[:6]
-bg = by_board.get('배경지식 노트', [])[:6]
+# AI지식 노트는 배경지식 노트 안의 노트다(2026.12.23. 세무사님 지시): 배경지식 목록에 함께 나오고 「AI지식 노트」 단추로 거른다
+bg_all = sorted(by_board.get('배경지식 노트', []) + [dict(p, category='AI지식 노트') for p in by_board.get('AI지식 노트', [])], key=lambda p: p['date'], reverse=True)
+bg = bg_all[:6]
 # 유튜브 TV 칸: site.json의 tv_videos — 첫 영상은 크게(누르면 그 자리에서 재생), 나머지는 작은 그림 줄
 def tv_item(v, big):
     return (f'<a class="{"tv-b" if big else "tv-s"}" data-yt="{esc(v["id"])}" href="https://www.youtube.com/watch?v={esc(v["id"])}" target="_blank" rel="noopener" aria-label="영상 재생: {esc(v["title"])}">'
@@ -319,6 +321,11 @@ for name, b in S['boards'].items():
     d = 1
     items = by_board.get(name, [])
     extra = ''
+    if name == '배경지식 노트':
+        items = bg_all
+        ai = S['boards']['AI지식 노트']
+        extra = f'''<div class="notice"><div><b>AI지식 노트</b><span>{esc(ai['intro'])}</span></div>
+ <div class="btns"><a class="btn line2" href="{rel(ai['path'], d)}">AI지식 노트 보기</a></div></div>'''
     if name == '강의 및 세미나':
         extra = f'''<div class="notice"><div><b>강의 신청</b><span>모집 중인 강의는 신청 화면에서 고르실 수 있습니다. 소모임 강의 요청도 받습니다.</span></div>
  <div class="btns"><a class="btn gold" href="{esc(W)}?type=lecture">강의 신청하기</a><a class="btn line2" href="{esc(W)}?type=order">교재 구입하기</a></div></div>

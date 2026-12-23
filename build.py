@@ -359,7 +359,9 @@ body = pagehead('선유재 세금계산기', 'Tax Calculator', '세금 계산 �
 write('/tax_calculator', page('선유재 세금계산기', body, '/tax_calculator', 1, path='/tax_calculator'))
 
 # 부동산 세금 도우미
-groups = ''
+# 신고 준비서류(2026.12.23. 세무사님 지시): 체크 화면·그림은 static/docs, 만드는 프로그램은 초안/준비서류
+DOCS = [('양도세 (일반)', 'yangdo.html#general'), ('양도세 (재개발·재건축)', 'yangdo.html#redevelop'), ('증여세 (부담부증여 포함)', 'gift.html'), ('상속세', 'inherit.html')]
+groups = '<h2 class="gh">신고 준비서류</h2><div class="links">' + ''.join(f'<a href="../docs/{u}"><b>{esc(t)}</b><span>체크하기 · 그림 저장 →</span></a>' for t, u in DOCS) + '</div>'
 for g in S['assist']:
     groups += f'<h2 class="gh">{esc(g["group"])}</h2><div class="links">' + ''.join(
         f'<a href="{esc(u)}" target="_blank" rel="noopener"><b>{esc(t)}</b><span>{esc(o)} ↗</span></a>' for t, o, u in g['items']) + '</div>'

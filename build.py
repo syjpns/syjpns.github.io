@@ -363,7 +363,7 @@ groups = ''
 for g in S['assist']:
     groups += f'<h2 class="gh">{esc(g["group"])}</h2><div class="links">' + ''.join(
         f'<a href="{esc(u)}" target="_blank" rel="noopener"><b>{esc(t)}</b><span>{esc(o)} ↗</span></a>' for t, o, u in g['items']) + '</div>'
-body = pagehead('부동산 세금 도우미', 'Tax Information Assistant', '원하시는 사이트로 바로 이동합니다.') + f'<section class="sec in">{groups}</section>'
+body = pagehead('부동산 세금 도우미', 'Tax Information Assistant', '상담과 신고에 필요한 서류를 발급하고 기준시가를 확인할 수 있는 곳을 모았습니다.') + f'<section class="sec in">{groups}</section>'
 write('/tax_information_assistant', page('부동산 세금 도우미', body, '/tax_information_assistant', 1, path='/tax_information_assistant'))
 
 # 선유재 소개

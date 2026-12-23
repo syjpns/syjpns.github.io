@@ -96,18 +96,17 @@ def board_path(board): return S['boards'].get(board, {}).get('path', '/knowledge
 
 
 # ---------- 틀 ----------
-HOME_NAV = ('/seonyujae', '/knowledge_notes', '/background_notes')  # 첫 화면 메뉴는 이 셋만(나머지는 첫 화면 세 칸에 있다, 2026.12.22.)
+HOME_NAV = ('/seonyujae', '/knowledge_notes', '/background_notes')  # 메뉴는 모든 화면에서 이 셋만(나머지는 첫 화면 세 칸에 있다, 첫 화면 2026.12.22., 안쪽 화면 12.23. 세무사님 지시)
 
 def nav_html(cur, d):
     # 2026.12.21. 세무사님 지시: 하위 메뉴를 단추(▾)로 숨기지 않고 모두 펼쳐 보인다. 묶음 사이는 세로줄(li.g)로 나눈다.
-    # 「세금 상담 접수」(cta)는 위쪽 줄 오른쪽에 따로 둔다(cta_html).
+    # 「세금 상담 접수」(cta)는 머리에 두지 않는다(2026.12.23. 세무사님 지시, 첫 화면 박남석세무사 칸과 글 아래 띠에 있다).
     items, after = [], False
     for n in S['nav']:
         if n.get('cta'):
             continue
-        if cur == '/':
-            if 'sub' in n: n = dict(n, sub=[s for s in n['sub'] if s['href'] in HOME_NAV])
-            if not (n.get('sub') or n.get('href') in HOME_NAV): continue
+        if 'sub' in n: n = dict(n, sub=[s for s in n['sub'] if s['href'] in HOME_NAV])
+        if not (n.get('sub') or n.get('href') in HOME_NAV): continue
         if 'sub' in n:
             for i, s in enumerate(n['sub']):
                 cls = 'm' + (' on' if s['href'] == cur else '')
@@ -122,9 +121,10 @@ def nav_html(cur, d):
     return '<ul class="nav">' + ''.join(items) + '</ul>'
 
 
-def cta_html(cur, d):
-    if cur == '/': return ''  # 첫 화면은 박남석세무사 칸에 있다
-    return ''.join(f'<a class="m cta{" on" if n["href"] == cur else ""}" href="{esc(rel(n["href"], d))}">{esc(n["label"])}</a>' for n in S['nav'] if n.get('cta'))
+def space_html(cur):
+    # 「선유재 SPACE」 단추: 첫 화면에만(2026.12.23. 세무사님 지시). 숨겨 두고 세무사님 브라우저에서만 보인다(site.js)
+    if cur != '/': return ''
+    return f'<a class="spc" id="spc" hidden href="{esc(S.get("space", ""))}" target="_blank" rel="noopener" aria-label="선유재 SPACE"><span class="spl">선유재 </span>SPACE ↗</a>'
 
 
 def office_html(cur):
@@ -157,8 +157,7 @@ def page(title, body, cur='', d=0, desc='', path='/'):
 </head><body{' class="home"' if cur == '/' else ''}>
 <header class="hd" id="hd"><div class="in r1">
  <a class="logo" href="{rel('/', d)}"><img class="mark" src="{rel('/img/logo_syj.png', d)}" alt="선유재 仙由材 로고" width="34" height="46"><span class="ti">선유재 <b>부자의 생각지도</b></span></a>
- {cta_html(cur, d)}
- <a class="spc" id="spc" hidden href="{esc(S.get('space', ''))}" target="_blank" rel="noopener" aria-label="선유재 SPACE"><span class="spl">선유재 </span>SPACE ↗</a>{office_html(cur)}
+ {space_html(cur)}{office_html(cur)}
 </div>
 <nav class="bar" aria-label="주 메뉴"><div class="in">{nav_html(cur, d)}</div></nav>
 </header>
@@ -441,7 +440,7 @@ for i, p in enumerate(posts):
 <h1>{esc(p['title'])}</h1><p class="meta"><time>{esc(p['date'].replace('-', '.'))}</time></p>
 {notice(p, d)}<div class="body">{fix_body(p['body'], d)}</div>{nav}
 <p class="back"><a href="{rel(bp, d)}">← {esc(p['board'])} 목록</a></p></article>{cta_band(d)}'''
-    write('/article/' + p['slug'], page(p['title'], body, bp, d, p['summary'], '/article/' + p['slug']))
+    write('/article/' + p['slug'], page(p['title'], body, bp.split('#')[0], d, p['summary'], '/article/' + p['slug']))
 
 # 404, 검색엔진용
 open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(page('페이지를 찾을 수 없습니다', '<section class="phead"><div class="in"><h1>페이지를 찾을 수 없습니다</h1><p>주소가 바뀌었거나 지워진 글입니다. <a href="/">첫 화면으로</a></p></div></section>', '', 0))

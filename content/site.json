@@ -16,6 +16,11 @@
   "hero_poster": "/img/today_seed.jpg",
   "hero_video_title": "오늘, 어떤 씨앗을 심으시겠습니까?",
   "rulings_dashboard": "https://claude.ai/artifact/E986GbyFD59aGbu3fLsNoe",
+  "study": [
+    {"label": "재산제세 법령공부하기", "href": "https://claude.ai/artifact/9jTk9ofpBm4q4kKTpCDY6X"},
+    {"label": "사업자 조세법령 공부하기", "href": "https://claude.ai/artifact/5XhKmnuPD17FnfPgLLP2mr"}
+  ],
+  "study_public": false,
   "phone": "02-567-0809",
   "hours": "09:00 ~ 18:00",
   "office_address": "서울시 강동구 올림픽로 620 (성내동 78-11) 예투빌딩 302호 (천호역 8번 출구)",

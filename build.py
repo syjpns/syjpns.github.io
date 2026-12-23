@@ -407,7 +407,6 @@ write('/buy_a_book', page('도서구매', body, '/buy_a_book', 1, path='/buy_a_b
 
 # 세금 상담 접수
 cards = ''.join(f'<a class="ccard" href="{esc(W)}{("?type=" + c["type"]) if c["type"] else ""}"><b>{esc(c["title"])}</b><span>{esc(c["text"])}</span><em>상담 예약 →</em></a>' for c in S['consult_cards'])
-fees = ''.join(f'<tr><th>{esc(a)}</th><td>{esc(b)}</td></tr>' for a, b in S['fees'])
 body = pagehead('세금 상담 접수', 'Book a Tax Consultation', '지식·지혜·경험·정보·의견·전략 및 insights를 담아 부동산 세금에 대한 상담, 코칭, 컨설팅을 제공합니다.') + f'''
 <section class="sec in">
 <div class="two"><a class="big gold" href="{esc(W)}"><small>방문 상담</small><b>세금 상담 예약</b><span>상담 종류와 희망일을 고르고 정보를 입력하시면 접수됩니다.</span></a>
@@ -422,8 +421,7 @@ body = pagehead('세금 상담 접수', 'Book a Tax Consultation', '지식·지�
 </ol>
 <a class="look" href="{esc(W)}"><b>접수 조회</b><span>접수 화면 위쪽 「접수 조회」에서 성함과 휴대전화 번호로 상담·신고 의뢰·강의·도서 접수 내용을 확인하실 수 있습니다.</span><em>접수 조회하기 →</em></a>
 <h2 class="gh">상담 분야</h2><div class="ccards">{cards}</div>
-<div class="two2"><div><h2 class="gh">세무상담 보수</h2><table class="info">{fees}</table><p class="small">부가가치세 별도 여부 등 자세한 내용은 상담 접수 시 안내해 드립니다.</p></div>
-<div><h2 class="gh">오시는 길</h2><p class="addr">{esc(S['office_address'])}</p><p>전화 <a href="tel:{esc(S['phone'])}">{esc(S['phone'])}</a> ({esc(S['hours'])})</p></div></div>
+<h2 class="gh">오시는 길</h2><p class="addr">{esc(S['office_address'])}</p><p>전화 <a href="tel:{esc(S['phone'])}">{esc(S['phone'])}</a> ({esc(S['hours'])})</p>
 </section>'''
 write('/receiving_tax_advice', page('세금 상담 접수', body, '/receiving_tax_advice', 1, path='/receiving_tax_advice'))
 

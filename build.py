@@ -362,10 +362,10 @@ write('/tax_calculator', page('선유재 세금계산기', body, '/tax_calculato
 # 신고 준비서류(2026.12.23. 세무사님 지시): 체크 화면·그림은 static/docs, 만드는 프로그램은 초안/준비서류
 DOCS = [('양도세 (일반)', 'yangdo.html#general'), ('양도세 (재개발·재건축)', 'yangdo.html#redevelop'), ('증여세 (부담부증여 포함)', 'gift.html'), ('상속세', 'inherit.html')]
 groups = '<h2 class="gh">신고 준비서류</h2><div class="links">' + ''.join(f'<a href="../docs/{u}"><b>{esc(t)}</b><span>체크하기 · 그림 저장 →</span></a>' for t, u in DOCS) + '</div>'
-for g in S['assist']:
+for g in S['assist']:  # 넷째 값은 사이트 로고 파일(static/img/site, 2026.12.23. 세무사님 지시). 정보몽땅 로고는 흰 글자라 남색 바탕(dk)
     groups += f'<h2 class="gh">{esc(g["group"])}</h2><div class="links">' + ''.join(
-        f'<a href="{esc(u)}" target="_blank" rel="noopener"><b>{esc(t)}</b><span>{esc(o)} ↗</span></a>' for t, o, u in g['items']) + '</div>'
-body = pagehead('부동산 세금 도우미', 'Tax Information Assistant', '상담과 신고에 필요한 서류를 발급하고 기준시가를 확인할 수 있는 곳을 모았습니다.') + f'<section class="sec in">{groups}</section>'
+        f'<a href="{esc(u)}" target="_blank" rel="noopener"><i class="lg{" dk" if lg == "cleanup.svg" else ""}"><img src="../img/site/{lg}" alt="" loading="lazy"></i><b>{esc(t)}</b><span>{esc(o)} ↗</span></a>' for t, o, u, lg in g['items']) + '</div>'
+body = pagehead('부동산 세금 도우미', 'Tax Information Assistant', '상담과 신고에 필요한 서류를 발급하고 기준시가를 확인할 수 있는 곳을 모았습니다.') + f'<section class="sec in">{groups}<p class="lgn">각 로고는 해당 기관의 것이며, 바로가기 안내를 위해 표시했습니다.</p></section>'
 write('/tax_information_assistant', page('부동산 세금 도우미', body, '/tax_information_assistant', 1, path='/tax_information_assistant'))
 
 # 선유재 소개

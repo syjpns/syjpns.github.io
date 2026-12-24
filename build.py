@@ -233,6 +233,9 @@ def cta_band(d):
 # ---------- 페이지 만들기 ----------
 def write(path, htmltext):
     f = os.path.join(OUT, path.strip('/'), 'index.html') if path != '/' else os.path.join(OUT, 'index.html')
+    # 접수 주소(구글)는 짧은 주소 /go로 바꾼다 — 구글 안내 띠가 나오지 않게(2026.12.24. 세무사님 지시). 관리자 주소(?view=office)는 그대로
+    up = '../' * len([x for x in path.split('/') if x])
+    htmltext = re.sub(re.escape(W) + r'(?:\?type=(\w+))?(?=")', lambda m: up + 'go/' + (m.group(1) or 'index') + '.html', htmltext)
     os.makedirs(os.path.dirname(f), exist_ok=True)
     open(f, 'w', encoding='utf-8').write(htmltext)
 

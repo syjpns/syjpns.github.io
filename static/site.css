@@ -311,3 +311,12 @@ main>.sec:last-child{padding-bottom:50px}
 .stb:has(.spc:not([hidden])){max-width:420px;margin:0 auto;padding:2px 0 8px}
 @media(min-width:1290px){.home .r1{gap:10px}.home .r1 .spc,.stb .spc{width:186px;padding:7px 6px;font-size:13.5px;text-align:center}.stb:has(.spc:not([hidden])){position:absolute;right:clamp(18px,4vw,40px);top:50%;transform:translateY(-50%);max-width:none;margin:0;padding:0;gap:10px;grid-template-columns:auto auto}}
 @media(max-width:380px){.stb{gap:6px}.stb .spc{font-size:12px;padding:7px 2px;letter-spacing:-.3px}}
+/* 첫 화면 「새 글 소식 받기」 가입란 */
+.nws{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-top:34px;padding:22px 26px;border:1px solid #e6d8b4;border-radius:16px;background:#f7f2e6}.nws>div{flex:1 1 300px}.nws h2{margin:0;font-size:21px;color:var(--navy)}.nws p{margin:4px 0 0;color:#5b6170}
+/* 모든 화면 오른쪽 위 「회원가입」. 세무사님 전용 단추가 켜진 휴대전화에서는 자리가 없어 숨긴다 */
+.jn{flex:none;margin-left:auto;padding:7px 16px;border-radius:999px;border:1.5px solid var(--navy);color:var(--navy);background:#fff;font-size:14px;font-weight:700;white-space:nowrap}
+.jn:hover{background:var(--navy);color:#fff}
+.hd .r1 .jn~.spc{margin-left:0}
+@media(max-width:640px){.jn{padding:6px 12px;font-size:13px}.r1:has(.spc:not([hidden])) .jn{display:none}.hd .r1 .jn+.spc{margin-left:auto}}
+.pv{max-width:760px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}.pv b{color:var(--navy);font-size:18px}.fpv{color:inherit;font-weight:700;text-decoration:underline}
+@media(max-width:640px){.nws{padding:18px}.nws .btn{flex:1 1 100%}}

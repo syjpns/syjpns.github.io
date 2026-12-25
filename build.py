@@ -166,6 +166,7 @@ def page(title, body, cur='', d=0, desc='', path='/'):
 </head><body{' class="home"' if cur == '/' else ''}>
 <header class="hd" id="hd"><div class="in r1">
  <a class="logo" href="{rel('/', d)}"><img class="mark" src="{rel('/img/logo_syj.png', d)}" alt="선유재 仙由材 로고" width="34" height="46"><span class="ti">선유재 <b>부자의 생각지도</b></span></a>
+ <a class="jn" href="{esc(W)}?type=join">회원가입</a>
  {space_html(cur)}{office_html(cur)}
 </div>
 <nav class="bar" aria-label="주 메뉴"><div class="in">{nav_html(cur, d)}{own_study(cur)}</div></nav>
@@ -174,7 +175,7 @@ def page(title, body, cur='', d=0, desc='', path='/'):
 <footer class="ft"><div class="in">
  <div class="fbrand"><b>{esc(S['name'])}</b><span>{esc(S['tagline'])}<br>{esc(S['tagline2'])}</span></div>
  <div class="fhelp"><b>SERVICE &amp; HELP</b><a href="tel:{esc(S['phone'])}">{esc(S['phone'])}</a><span>({esc(S['hours'])})</span></div>
- <div class="fco">{foot}</div>
+ <div class="fco">{foot}<br><a class="fpv" href="{rel('/privacy', d)}">개인정보처리방침</a></div>
 </div></footer>
 <script src="{rel('/site.js', d)}?v={VER}"></script>
 </body></html>'''
@@ -308,6 +309,7 @@ home = f'''
  </div>
 </div>
 </section>
+<section class="in"><div class="nws"><div><h2>새 글 소식 받기</h2><p>세금지식 노트에 새 글이 올라오면 메일로 알려 드립니다.</p></div><a class="btn" href="{esc(W)}?type=join">회원가입</a></div></section>
 <section class="sec in"><div class="sh"><h2>세금지식 노트</h2><a href="{rel('/knowledge_notes', 0)}">전체 보기 →</a></div>
  <div class="cards">{''.join(card(p, 0) for p in latest)}</div></section>
 <section class="sec in hflow"><div class="sh"><h2>접수부터 상담 · 신고까지</h2><a class="adm" hidden href="{rel('/screens', 0)}">홈페이지 · 접수 화면 한눈에 →</a></div>
@@ -466,6 +468,12 @@ for i, p in enumerate(posts):
 {notice(p, d)}<div class="body">{fix_body(p['body'], d)}</div>{nav}
 <p class="back"><a href="{rel(bp, d)}">← {esc(p['board'])} 목록</a></p></article>{cta_band(d)}'''
     write('/article/' + p['slug'], page(p['title'], body, bp.split('#')[0], d, p['summary'], '/article/' + p['slug']))
+
+# 새 글 목록(관리자 화면 「회원에게 알리기」가 읽는다)
+json.dump([{'title': p['title'], 'date': p['date'], 'board': p['board'], 'path': '/article/' + p['slug']} for p in sorted(posts, key=lambda p: p['date'], reverse=True)[:30]], open(os.path.join(OUT, 'news.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+
+# 개인정보처리방침
+write('/privacy', page('개인정보처리방침', pagehead('개인정보처리방침', 'Privacy', '') + '<section class="sec in"><div class="pv">' + re.sub(r'(?m)^(\d\. .+)$', r'<b>\1</b>', esc(open(os.path.join(C, 'privacy.txt'), encoding='utf-8').read())) + '</div></section>', '', 1, '', '/privacy'))
 
 # 404, 검색엔진용
 open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(page('페이지를 찾을 수 없습니다', '<section class="phead"><div class="in"><h1>페이지를 찾을 수 없습니다</h1><p>주소가 바뀌었거나 지워진 글입니다. <a href="/">첫 화면으로</a></p></div></section>', '', 0))

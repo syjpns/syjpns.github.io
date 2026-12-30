@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DhGmjI7bsjZFrcU/QntpXXmtPxJewJwyyvNsVrirTUY=' 'sha256-dIewPjW9CYOBTQYTbTMa/XXhpHCxeFWtHEs2pjNRC5A=' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src https://cdn.jsdelivr.net/npm/mupdf@1.26.4/dist/mupdf.js https://cdn.jsdelivr.net/npm/mupdf@1.26.4/dist/mupdf-wasm.js https://cdn.jsdelivr.net/npm/mupdf@1.26.4/dist/mupdf-wasm.wasm https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0/tesseract-core-simd-lstm.wasm.js https://cdn.jsdelivr.net/npm/@tesseract.js-data/kor@1.0.0/4.0.0_best_int/kor.traineddata.gz blob: data:; img-src blob: data: https://syjpns.github.io/favicon.png; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DhGmjI7bsjZFrcU/QntpXXmtPxJewJwyyvNsVrirTUY=' 'sha256-ZHsgAA0DTBJ6l3uUys+/EAEaXuy2zkHaC0A1UobCoCQ=' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src https://cdn.jsdelivr.net/npm/mupdf@1.26.4/dist/mupdf.js https://cdn.jsdelivr.net/npm/mupdf@1.26.4/dist/mupdf-wasm.js https://cdn.jsdelivr.net/npm/mupdf@1.26.4/dist/mupdf-wasm.wasm https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0/tesseract-core-simd-lstm.wasm.js https://cdn.jsdelivr.net/npm/@tesseract.js-data/kor@1.0.0/4.0.0_best_int/kor.traineddata.gz blob: data:; img-src blob: data: https://syjpns.github.io/favicon.png; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="description" content="PDF와 사진에서 이름·주민등록번호·주소·전화번호·계좌번호를 찾아 고른 곳만 가립니다. 서류는 이 기기 밖으로 나가지 않습니다.">
 <meta property="og:title" content="개인정보 가리기 | 박남석세무사 선유재"><meta property="og:description" content="PDF와 사진에서 이름·주민등록번호·주소·전화번호·계좌번호를 찾아 고른 곳만 가립니다. 서류는 이 기기 밖으로 나가지 않습니다."><meta property="og:type" content="website"><meta property="og:url" content="https://syjpns.github.io/mask/"><meta property="og:image" content="https://syjpns.github.io/img/og_syj.png">
 <title>개인정보 가리기 | 박남석세무사 선유재</title><link rel="icon" href="https://syjpns.github.io/favicon.png">
@@ -507,8 +507,8 @@ return{
 const W=typeof WEB==='undefined'?null:WEB; // HTML판이면 엔진(web/engine.js), PC판이면 없음
 const KEY=new URLSearchParams(location.search).get('k'),TYPES=['이름','주민등록번호','주소','전화번호','계좌번호'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// off: 풀어 둔 곳(서류번호:찾은곳), boxes: 직접 가린 곳, seen: 화면에서 펼쳐 본 서류
-const S={docs:[],cur:0,view:'mark',zoom:100,type:Object.fromEntries(TYPES.map(t=>[t,true])),jumin:'all',phone:[true,true,true],off:new Set(),boxes:{},folder:'',msg:'',seen:new Set(),busy:false,stems:{},dirty:false,shown:''};
+// type·jumin·phone: 처음 열 때의 기본값(2026.12.30. 세무사님 지정). off: 풀어 둔 곳(서류번호:찾은곳), boxes: 직접 가린 곳, seen: 화면에서 펼쳐 본 서류
+const S={docs:[],cur:0,view:'mark',zoom:100,type:{'이름':false,'주민등록번호':true,'주소':false,'전화번호':true,'계좌번호':true},jumin:'tail',phone:[false,true,false],off:new Set(),boxes:{},folder:'',msg:'',seen:new Set(),busy:false,stems:{},dirty:false,shown:''};
 async function api(p,body,raw){
  if(W)return W.api(p,body);
  const r=await fetch(`/api/${p}${p.includes('?')?'&':'?'}k=${KEY}`,body===undefined?{}:{method:'POST',body:raw?body:JSON.stringify(body)}).catch(()=>{throw Error('프로그램이 꺼져 있습니다. 창을 닫고 다시 열어 주세요.')});
@@ -659,7 +659,7 @@ document.addEventListener('change',e=>{const el=e.target,d=D(),a=el.dataset.act;
  if(el.id==='ok'){$('#go').disabled=!el.checked;return}if(!a)return;S.dirty=true;
  if(a==='type')S.type[el.dataset.t]=el.checked;
  if(a==='jumin')S.jumin=el.value;
- if(a==='phone'){S.phone[el.dataset.i]=el.checked;if(!S.phone.some(Boolean)){S.phone=[true,true,true];S.type['전화번호']=false;toast('가릴 자리를 모두 풀어 「전화번호」 종류를 껐습니다.')}}
+ if(a==='phone'){S.phone[el.dataset.i]=el.checked;if(!S.phone.some(Boolean)){S.phone=[false,true,false];S.type['전화번호']=false;toast('가릴 자리를 모두 풀어 「전화번호」 종류를 껐습니다.')}}
  if(a==='group')groups(d,el.dataset.t).find(([x])=>x===el.dataset.x)[1].forEach(h=>S.off[el.checked?'delete':'add'](k(d,h)));
  render()});
 document.addEventListener('submit',async e=>{e.preventDefault();const v=$('#nm').value.replace(/\s/g,'');if(!v)return;
